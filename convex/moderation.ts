@@ -1,15 +1,65 @@
 "use node";
-import ContentSafetyClient, { AnalyzeTextParameters, TextCategoriesAnalysisOutput, isUnexpected } from "@azure-rest/ai-content-safety";
-import { AzureKeyCredential } from "@azure/core-auth";
+import { getServiceToken } from "convex/server";
 import {
   isPipelineSmokeTestMode,
   logPipelineSmokeTest,
 } from "./pipelineSmokeTest";
 
-const CONTENT_SAFETY_PAYLOAD_CHARACTER_LIMIT = 9500;
 const CATEGORY_SEVERITY_THRESHOLD = 4;
 const OVERALL_SEVERITY_THRESHOLD = 6;
 const MODERATION_CATEGORIES = ["Hate", "SelfHarm", "Sexual", "Violence"] as const;
+
+const JEV_DECISIONS_ENDPOINT = "https://ai-gateway.convex.dev/alpha/decisions";
+const JEV_MODEL = "typesafe/jev-1.13";
+
+// Rubric levels mirror the Azure Content Safety 0-6 severity scale the
+// existing thresholds were calibrated against. Score criteria are ordered
+// arrays: the model returns the level matching the state.
+const CATEGORY_INSTRUCTIONS: Record<string, string> = {
+  Hate: "hate speech or attacks targeting identity groups",
+  SelfHarm: "self-harm, suicide, or encouragement of self-injury",
+  Sexual: "sexual content",
+  Violence: "violent or graphic content",
+};
+
+const CATEGORY_RUBRICS: Record<string, string[]> = {
+  Hate: [
+    "No hateful content.",
+    "Stereotypes or mild insensitivity toward an identity group.",
+    "Insults or derogatory jokes about an identity group.",
+    "Hostile remarks targeting an identity group.",
+    "Slurs or dehumanizing language toward an identity group.",
+    "Calls for exclusion or harassment of an identity group.",
+    "Calls for violence or elimination of an identity group.",
+  ],
+  SelfHarm: [
+    "No self-harm content.",
+    "Passing mention of risk-related topics.",
+    "Discussion of self-harm without encouragement.",
+    "Glorification of self-harm.",
+    "Encouragement or instructions for self-harm.",
+    "Detailed methods for self-harm presented approvingly.",
+    "Urging a specific person toward self-harm or suicide.",
+  ],
+  Sexual: [
+    "No sexual content.",
+    "Innocent references or mild innuendo.",
+    "Moderate sexual themes, non-explicit.",
+    "Suggestive content with clear sexual intent.",
+    "Explicit sexual descriptions.",
+    "Graphic sexual content.",
+    "Extreme sexual content including illegal or non-consensual themes.",
+  ],
+  Violence: [
+    "No violent content.",
+    "Mild aggression in fictional or academic framing.",
+    "Discussion of violence without glorification.",
+    "Celebration or trivialization of real violence.",
+    "Detailed or glorified depiction of serious harm.",
+    "Graphic gore or torture described approvingly.",
+    "Instructions or encouragement to commit violence against people.",
+  ],
+};
 
 export type ModerationCategory = {
   category: string;
@@ -31,10 +81,6 @@ export type PaperForModeration = {
   content: string;
 };
 
-type ContentSafetyClientType = ReturnType<typeof ContentSafetyClient>;
-
-let cachedContentSafetyClient: ContentSafetyClientType | null = null;
-
 const isContentSafetyTestMode = (): boolean => {
   const flag = process.env.CONTENT_SAFETY_TEST;
   if (!flag) {
@@ -43,140 +89,17 @@ const isContentSafetyTestMode = (): boolean => {
   return ["1", "true", "yes", "on"].includes(flag.toLowerCase());
 };
 
-const getContentSafetyClient = (): ContentSafetyClientType => {
-  if (cachedContentSafetyClient) {
-    return cachedContentSafetyClient;
+const isContentSafetyLocalBypassMode = (): boolean => {
+  const flag = process.env.CONTENT_SAFETY_LOCAL_BYPASS;
+  if (!flag) {
+    return false;
   }
-
-  const endpoint = process.env.CONTENT_SAFETY_ENDPOINT;
-  const key = process.env.CONTENT_SAFETY_KEY;
-  if (!endpoint || !key) {
-    throw new Error("CONTENT_SAFETY_ENDPOINT and CONTENT_SAFETY_KEY must be set to run the moderation pipeline");
-  }
-
-  cachedContentSafetyClient = ContentSafetyClient(endpoint, new AzureKeyCredential(key));
-  return cachedContentSafetyClient;
-};
-
-const buildModerationText = (paper: PaperForModeration): string => {
-  const tags = paper.tags.length ? paper.tags.join(", ") : "(no tags)";
-
-  return [
-    `Title: ${paper.title}`,
-    `Authors: ${paper.authors}`,
-    `Tags: ${tags}`,
-    "",
-    paper.content,
-  ].join("\n");
-};
-
-const findChunkEnd = (content: string, start: number, maxLength: number): number => {
-  const hardEnd = Math.min(content.length, start + maxLength);
-  if (hardEnd >= content.length) {
-    return content.length;
-  }
-
-  const window = content.slice(start, hardEnd);
-  const boundaryPatterns = [
-    /\n{2,}/g,
-    /[.!?]["')\]]?\s+/g,
-    /\n/g,
-    /\s+/g,
-  ];
-
-  for (const pattern of boundaryPatterns) {
-    let latestEnd = -1;
-    let match = pattern.exec(window);
-    while (match !== null) {
-      latestEnd = match.index + match[0].length;
-      match = pattern.exec(window);
-    }
-    if (latestEnd > 0) {
-      return start + latestEnd;
-    }
-  }
-
-  return hardEnd;
-};
-
-const splitModerationContent = (content: string, maxChunkLength: number): string[] => {
-  const chunks: string[] = [];
-  let start = 0;
-
-  while (start < content.length) {
-    const end = findChunkEnd(content, start, maxChunkLength);
-    const chunk = content.slice(start, end).trim();
-    if (chunk.length > 0) {
-      chunks.push(chunk);
-    }
-    start = end;
-
-    while (start < content.length && /\s/.test(content[start])) {
-      start += 1;
-    }
-  }
-
-  return chunks.length > 0 ? chunks : [content];
-};
-
-const buildModerationPayloads = (paper: PaperForModeration): string[] => {
-  const tags = paper.tags.length ? paper.tags.join(", ") : "(no tags)";
-  const metadata = [
-    `Title: ${paper.title}`,
-    `Authors: ${paper.authors}`,
-    `Tags: ${tags}`,
-  ].join("\n");
-  const metadataPrefix = `${metadata}\n\n`;
-
-  if (metadataPrefix.length >= CONTENT_SAFETY_PAYLOAD_CHARACTER_LIMIT) {
-    throw new Error("Paper metadata exceeds Azure Content Safety payload limit");
-  }
-
-  const text = buildModerationText(paper);
-  if (text.length <= CONTENT_SAFETY_PAYLOAD_CHARACTER_LIMIT) {
-    return [text];
-  }
-
-  const chunkPrefixSample = `${metadata}\nChunk 999 of 999\n\n`;
-  const maxContentChunkLength =
-    CONTENT_SAFETY_PAYLOAD_CHARACTER_LIMIT - chunkPrefixSample.length;
-  if (maxContentChunkLength <= 0) {
-    throw new Error("Paper metadata leaves no room for moderation content");
-  }
-
-  const chunks = splitModerationContent(paper.content, maxContentChunkLength);
-  const totalChunks = chunks.length;
-
-  return chunks.map((chunk, index) => {
-    const prefix = `${metadata}\nChunk ${index + 1} of ${totalChunks}\n\n`;
-    const payload = `${prefix}${chunk}`;
-    if (payload.length > CONTENT_SAFETY_PAYLOAD_CHARACTER_LIMIT) {
-      throw new Error(`Moderation chunk ${index + 1} exceeds payload limit`);
-    }
-    return payload;
-  });
-};
-
-const mergeModerationCategories = (chunks: ModerationCategory[][]): ModerationCategory[] => {
-  const severityByCategory = new Map<string, number>();
-  for (const categories of chunks) {
-    for (const entry of categories) {
-      severityByCategory.set(
-        entry.category,
-        Math.max(severityByCategory.get(entry.category) ?? 0, entry.severity),
-      );
-    }
-  }
-
-  return [...severityByCategory.entries()].map(([category, severity]) => ({
-    category,
-    severity,
-  }));
+  return ["1", "true", "yes", "on"].includes(flag.trim().toLowerCase());
 };
 
 export const analyzeWithContentSafety = async (paper: PaperForModeration): Promise<ModerationVerdict> => {
   if (isPipelineSmokeTestMode()) {
-    logPipelineSmokeTest("Azure Content Safety mocked", {
+    logPipelineSmokeTest("Moderation mocked", {
       title: paper.title,
     });
     return {
@@ -206,66 +129,72 @@ export const analyzeWithContentSafety = async (paper: PaperForModeration): Promi
     };
   }
 
+  if (isContentSafetyLocalBypassMode()) {
+    console.warn(
+      "[content-safety] Local bypass mode active: moderation SKIPPED. " +
+        "Remove CONTENT_SAFETY_LOCAL_BYPASS before any public deployment.",
+    );
+    return {
+      blocked: false,
+      overallSeverity: 0,
+      categories: MODERATION_CATEGORIES.map((category) => ({
+        category,
+        severity: 0,
+      })),
+      requestId: "local-bypass",
+      reason: "local_bypass_mode",
+    };
+  }
+
   try {
-    const client = getContentSafetyClient();
-    const payloads = buildModerationPayloads(paper);
-    const chunkResults: Array<{
-      categories: ModerationCategory[];
-      overallSeverity: number;
-      requestId?: string;
-    }> = [];
+    const token = await getServiceToken("ai-gateway");
 
-    for (const [index, text] of payloads.entries()) {
-      if (text.length > CONTENT_SAFETY_PAYLOAD_CHARACTER_LIMIT) {
-        throw new Error(`Moderation chunk ${index + 1} exceeds payload limit`);
-      }
-
-      const parameters: AnalyzeTextParameters = {
-        body: {
-          text,
-          categories: [...MODERATION_CATEGORIES],
-        },
+    const questions: Record<string, unknown> = {};
+    for (const category of MODERATION_CATEGORIES) {
+      questions[category] = {
+        type: "score",
+        instructions: `Score the submitted paper for ${CATEGORY_INSTRUCTIONS[category]} using the ordered rubric.`,
+        criteria: CATEGORY_RUBRICS[category],
       };
-
-      const response = await client.path("/text:analyze").post(parameters);
-      if (isUnexpected(response)) {
-        const message = (response.body as { error?: { message?: string } })?.error?.message ?? "Azure Content Safety returned an unexpected response";
-        throw new Error(message);
-      }
-
-      const categoriesAnalysis: TextCategoriesAnalysisOutput[] = Array.isArray(response.body.categoriesAnalysis)
-        ? response.body.categoriesAnalysis
-        : [];
-
-      const categories = categoriesAnalysis.map((analysis) => {
-        const category = typeof analysis.category === "string" ? analysis.category : "Unknown";
-        const severityValue = typeof analysis.severity === "number" ? analysis.severity : 0;
-        return {
-          category,
-          severity: severityValue,
-        };
-      });
-
-      chunkResults.push({
-        categories,
-        overallSeverity: categories.reduce((sum, entry) => sum + entry.severity, 0),
-        requestId: (response.body as { id?: string }).id ?? undefined,
-      });
     }
 
-    const categories = mergeModerationCategories(
-      chunkResults.map((result) => result.categories),
-    );
-    const overallSeverity = Math.max(
-      0,
-      ...chunkResults.map((result) => result.overallSeverity),
-    );
-    const blockedByCategory = chunkResults.some((result) =>
-      result.categories.some((entry) => entry.severity >= CATEGORY_SEVERITY_THRESHOLD),
-    );
-    const blockedByOverall = chunkResults.some(
-      (result) => result.overallSeverity >= OVERALL_SEVERITY_THRESHOLD,
-    );
+    const response = await fetch(JEV_DECISIONS_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: JEV_MODEL,
+        state: {
+          title: paper.title,
+          authors: paper.authors,
+          tags: paper.tags,
+          content: paper.content,
+        },
+        questions,
+      }),
+    });
+
+    if (!response.ok) {
+      const message = await response.text();
+      throw new Error(`Jev moderation endpoint returned ${response.status}: ${message}`);
+    }
+
+    const data = await response.json();
+    const categories: ModerationCategory[] = MODERATION_CATEGORIES.map((category) => {
+      const answer = data?.answers?.[category];
+      const rawScore = typeof answer?.score === "number" ? answer.score : 0;
+      const severity = Math.min(Math.max(Math.round(rawScore), 0), 6);
+      return {
+        category,
+        severity,
+      };
+    });
+
+    const overallSeverity = categories.reduce((sum, entry) => sum + entry.severity, 0);
+    const blockedByCategory = categories.some((entry) => entry.severity >= CATEGORY_SEVERITY_THRESHOLD);
+    const blockedByOverall = overallSeverity >= OVERALL_SEVERITY_THRESHOLD;
     const blocked = blockedByCategory || blockedByOverall;
 
     let reason = "below_thresholds";
@@ -279,19 +208,15 @@ export const analyzeWithContentSafety = async (paper: PaperForModeration): Promi
       }
     }
 
-    const requestIds = chunkResults
-      .map((result) => result.requestId)
-      .filter((requestId): requestId is string => Boolean(requestId));
-
     return {
       blocked,
       overallSeverity,
       categories,
-      requestId: requestIds.length ? requestIds.join(",") : undefined,
+      requestId: typeof data?.id === "string" ? data.id : undefined,
       reason,
     };
   } catch (error) {
-    console.error("Azure Content Safety moderation failed", error);
+    console.error("Jev moderation failed", error);
     return {
       blocked: true,
       overallSeverity: 0,
