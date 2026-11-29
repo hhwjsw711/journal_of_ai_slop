@@ -1,4 +1,5 @@
 "use node";
+import { getServiceToken } from "convex/server";
 import { OPENROUTER_ENDPOINT } from "./openrouter";
 import {
   isPipelineSmokeTestMode,
@@ -373,7 +374,7 @@ export const runPublishingEditor = async (paper: {
   attempts: number;
 }> => {
   if (isPipelineSmokeTestMode()) {
-    logPipelineSmokeTest("publishing editor OpenRouter call mocked", {
+    logPipelineSmokeTest("publishing editor AI Gateway call mocked", {
       title: paper.title,
     });
     return {
@@ -421,7 +422,7 @@ export const runPublishingEditor = async (paper: {
       const response = await fetch(OPENROUTER_ENDPOINT, {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+          "Authorization": `Bearer ${await getServiceToken("ai-gateway")}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -430,9 +431,6 @@ export const runPublishingEditor = async (paper: {
           messages: [{ role: "user", content: buildPublishingEditorPrompt(paper) }],
           response_format: {
             type: "json_object",
-          },
-          usage: {
-            include: true,
           },
         }),
       });

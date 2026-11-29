@@ -1,3 +1,4 @@
+import { getServiceToken } from "convex/server";
 import { OPENROUTER_ENDPOINT, DEFAULT_OPENROUTER_MODEL } from "./openrouter";
 import {
   isPipelineSmokeTestMode,
@@ -104,26 +105,22 @@ export const appendLinkToTweet = (tweet: string, paperId: string): string => {
 
 export const generateSlopbotTweet = async (prompt: string): Promise<string> => {
   if (isPipelineSmokeTestMode()) {
-    logPipelineSmokeTest("SLOPBOT OpenRouter call mocked", {
+    logPipelineSmokeTest("SLOPBOT AI Gateway call mocked", {
       promptLength: prompt.length,
     });
     return "BREAKING: deterministic slop has cleared peer review. The control group remains a damp napkin with tenure.";
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) {
-    throw new Error("OPENROUTER_API_KEY is required to generate SLOPBOT tweets");
-  }
+  const token = await getServiceToken("ai-gateway");
 
   const payload = {
     model: DEFAULT_OPENROUTER_MODEL,
     temperature: MODEL_TEMPERATURE,
     max_tokens: MAX_MODEL_TOKENS,
     messages: [{ role: "user", content: prompt }],
-    usage: { include: true },
   };
 
-  logDebug("OpenRouter request", {
+  logDebug("AI Gateway request", {
     endpoint: OPENROUTER_ENDPOINT,
     body: payload,
     promptLength: prompt.length,
@@ -132,26 +129,26 @@ export const generateSlopbotTweet = async (prompt: string): Promise<string> => {
   const response = await fetch(OPENROUTER_ENDPOINT, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
   });
 
   const data = await response.json();
-  logDebug("OpenRouter response", {
+  logDebug("AI Gateway response", {
     status: response.status,
     ok: response.ok,
     body: data,
   });
   if (!response.ok) {
-    const message = data?.detail ?? data?.message ?? data?.error ?? "Unknown OpenRouter error";
-    throw new Error(`OpenRouter error: ${message}`);
+    const message = data?.detail ?? data?.message ?? data?.error ?? "Unknown AI Gateway error";
+    throw new Error(`AI Gateway error: ${message}`);
   }
 
   const firstChoice = data?.choices?.[0] as { message?: { role?: string; content?: OpenRouterChatContent } } | undefined;
   const messagePayload = firstChoice?.message;
-  logDebug("OpenRouter first choice", {
+  logDebug("AI Gateway first choice", {
     index: 0,
     exists: Boolean(firstChoice),
     role: messagePayload?.role,
@@ -159,9 +156,9 @@ export const generateSlopbotTweet = async (prompt: string): Promise<string> => {
   });
 
   const result = extractMessageText(messagePayload?.content);
-  logDebug("OpenRouter extracted text", { text: result });
+  logDebug("AI Gateway extracted text", { text: result });
   if (!result) {
-    throw new Error("OpenRouter returned an empty response for the tweet prompt");
+    throw new Error("The AI Gateway returned an empty response for the tweet prompt");
   }
 
   return result;

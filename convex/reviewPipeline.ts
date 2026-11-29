@@ -1,4 +1,5 @@
 "use node";
+import { getServiceToken } from "convex/server";
 import { internalAction } from "./_generated/server";
 import { v } from "convex/values";
 import { internal, api } from "./_generated/api";
@@ -214,7 +215,7 @@ export const runSingleReview = internalAction({
         : modelIndex === 3
           ? "publish_after_edits"
           : "reject";
-      logPipelineSmokeTest("peer-review OpenRouter call mocked", {
+      logPipelineSmokeTest("peer-review AI Gateway call mocked", {
         model: args.model,
         decision,
       });
@@ -245,16 +246,13 @@ export const runSingleReview = internalAction({
       const response = await fetch(OPENROUTER_ENDPOINT, {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+          "Authorization": `Bearer ${await getServiceToken("ai-gateway")}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           model: args.model,
           max_tokens: REVIEW_MAX_OUTPUT_TOKENS,
           messages: [{ role: "user", content: prompt }],
-          usage: {
-            include: true,
-          },
         }),
       });
 
@@ -262,7 +260,7 @@ export const runSingleReview = internalAction({
       usageData = deriveUsage(responseData);
 
       if (!response.ok) {
-        console.error(`OpenRouter error for ${args.model}: ${response.status} ${response.statusText}`);
+        console.error(`AI Gateway error for ${args.model}: ${response.status} ${response.statusText}`);
         return buildReviewVote(args.model, "reject", `API returned ${response.status}.`, usageData);
       }
 
