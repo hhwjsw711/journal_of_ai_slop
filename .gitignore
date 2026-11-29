@@ -36,3 +36,7 @@ sitemap.xml
 
 plans/
 convex/_generated/api.d.ts
+
+# Vercel CLI link artifacts
+.vercel
+.temp/
