@@ -1,0 +1,5 @@
+# The Convex CLI rewrites these files with LF endings on every push.
+# Pin them so Windows checkouts stop showing phantom CRLF/LF modifications.
+AGENTS.md text eol=lf
+CLAUDE.md text eol=lf
+convex/_generated/* text eol=lf
