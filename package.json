@@ -23,7 +23,7 @@
     "@convex-dev/resend": "^0.2.4",
     "@types/katex": "^0.16.8",
     "astro": "^7.2.9",
-    "convex": "^1.45.0",
+    "convex": "^1.51.0",
     "convex-helpers": "^0.1.118",
     "devlop": "1.1.0",
     "katex": "^0.17.0",
