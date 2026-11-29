@@ -600,18 +600,27 @@ export const runFinalize = internalAction({
           .slice(0, 3)
           .join(" · ");
 
-        await sendPaperStatusNotification({
-          to: notificationEmail,
-          paperId: args.paperId,
-          paperTitle: paper.title,
-          status: paper.status,
-          reviewSummary: reviewSummary || undefined,
-        });
-        await ctx.runMutation(internal.papers.reserveStatusNotification, {
-          paperId: args.paperId,
-          status: paper.status,
-          recipient: notificationEmail,
-        });
+        try {
+          await sendPaperStatusNotification({
+            to: notificationEmail,
+            paperId: args.paperId,
+            paperTitle: paper.title,
+            status: paper.status,
+            reviewSummary: reviewSummary || undefined,
+          });
+          await ctx.runMutation(internal.papers.reserveStatusNotification, {
+            paperId: args.paperId,
+            status: paper.status,
+            recipient: notificationEmail,
+          });
+        } catch (error) {
+          // Notification delivery must not retro-reject an already finalized paper.
+          console.error("Paper status notification failed (non-fatal)", {
+            paperId: args.paperId,
+            recipient: notificationEmail,
+            error: error instanceof Error ? error.message : "unknown_error",
+          });
+        }
       }
 
       await ctx.runMutation(internal.papersQueue.completeQueueItem, {
