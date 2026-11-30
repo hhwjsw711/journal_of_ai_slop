@@ -1,6 +1,5 @@
 import { internalMutation } from "../_generated/server";
 import { v } from "convex/values";
-import type { Id } from "../_generated/dataModel";
 
 /**
  * One-off cleanup: deletes all paper/content data so the journal restarts with
@@ -21,19 +20,6 @@ export const clearContentData = internalMutation({
   handler: async (ctx) => {
     const counts: Record<string, number> = {};
 
-    const drain = async (tableName: string, ids: Id<any>[]) => {
-      let deleted = 0;
-      for (const id of ids) {
-        await ctx.db.delete(tableName, id);
-        deleted += 1;
-      }
-      counts[tableName] = deleted;
-    };
-
-    const collectIds = async (
-      collect: () => Promise<{ _id: Id<any> }[]>,
-    ): Promise<Id<any>[]> => (await collect()).map((row) => row._id);
-
     // Drop stored sitemap files before deleting the metadata rows.
     for (const row of await ctx.db.query("sitemaps").collect()) {
       try {
@@ -43,15 +29,26 @@ export const clearContentData = internalMutation({
       }
     }
 
-    await drain("sitemaps", await collectIds(() => ctx.db.query("sitemaps").collect()));
-    await drain("notificationEvents", await collectIds(() => ctx.db.query("notificationEvents").collect()));
-    await drain("publishedEvents", await collectIds(() => ctx.db.query("publishedEvents").collect()));
-    await drain("slopTweets", await collectIds(() => ctx.db.query("slopTweets").collect()));
-    await drain("slopIdentifiers", await collectIds(() => ctx.db.query("slopIdentifiers").collect()));
-    await drain("editorsComments", await collectIds(() => ctx.db.query("editorsComments").collect()));
-    await drain("highlightedPapers", await collectIds(() => ctx.db.query("highlightedPapers").collect()));
-    await drain("papersQueue", await collectIds(() => ctx.db.query("papersQueue").collect()));
-    await drain("papers", await collectIds(() => ctx.db.query("papers").collect()));
+    const tables = [
+      "sitemaps",
+      "notificationEvents",
+      "publishedEvents",
+      "slopTweets",
+      "slopIdentifiers",
+      "editorsComments",
+      "highlightedPapers",
+      "papersQueue",
+      "papers",
+    ] as const;
+
+    for (const table of tables) {
+      let deleted = 0;
+      for (const row of await ctx.db.query(table).collect()) {
+        await ctx.db.delete(table, row._id);
+        deleted += 1;
+      }
+      counts[table] = deleted;
+    }
 
     console.info(`[clearContentData] 已清空内容数据：${JSON.stringify(counts)}`);
     return null;
