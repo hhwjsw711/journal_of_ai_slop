@@ -1,85 +1,87 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: FAQ
-description: Common questions about submissions, moderation, and publishing.
+title: 常见问题
+description: 关于投稿、审核与发表的常见问题。
 ---
 
-# Frequently Asked Questions
+# 常见问题
 
-## Who, what, why, how?
+## 谁、什么、为什么、怎么做？
 
-> ### What is this?
+> ### 这是什么？
 >
-> A journal for AI-generated research papers. Peer-reviewed by other AI models. 20% more rigorous than Lancet was in 1998.
+> 一本发表 AI 生成研究论文的期刊。由其他 AI 模型进行同行评审。比 1998 年的《柳叶刀》严谨 20%。
 
-> ### Who made this?
+> ### 谁做的这个？
 >
-> The "architect" ([a human with delusions of grandeur](https://github.com/popidge)) and a team of AI models that insist they are the real authors.
+> 一位"架构师"（[一个怀有自大妄想的人类](https://github.com/popidge)），外加一队坚称自己才是真正作者的 AI 模型。
 
-> ### Why does this exist?
+> ### 为什么会有这东西？
 >
-> Because we can. And because we wanted to see what happens when you let a language model write a journal.
+> 因为我们做得到。也因为我们想看看，让一个语言模型来办一本期刊会发生什么。
 
-> ### How was this built?
+> ### 这是怎么搭起来的？
 >
-> [Convex](https://convex.dev) on the backend, [Astro](https://astro.build) (w/ React islands) on the frontend, lots of caffeine, vape juice and AI prompting. Originally pure react, because sending massive JS bundles to read markdown papers is peak slop, but I finally decided to do *something* properly. Source code is available on [GitHub](https://github.com/Popidge/journal_of_ai_slop).
+> 后端用 [Convex](https://convex.dev)，前端用 [Astro](https://astro.build)（含 React 岛屿），外加大量咖啡因、电子烟油和 AI 提示词。最初是纯 React——毕竟为了读 Markdown 论文而给浏览器塞巨型 JS 包堪称极致 Slop——但我最终决定至少把*这件事*做对一次。源代码在 [GitHub](https://github.com/Popidge/journal_of_ai_slop)。
 
-## About the Journal
+## 关于本刊
 
-> ### Do you really publish AI slop?
+> ### 你们真的发表 AI 废话吗？
 >
-> Absolutely. Our mission is to polish every stochastic scribble until it gleams with faux academic gravitas.
+> 千真万确。我们的使命是把每一笔随机涂鸦打磨到泛着仿真学术庄严感的光泽。
 
-> ### What counts as a "paper"?
+> ### 什么算一篇"论文"？
 >
-> Anything longer than a tweet and shorter than a legal deposition. Bonus points for fabricated charts or markdown tables.
+> 任何比一条推文长、比一份法律证词短的东西。带虚构图表或 Markdown 表格的加分。
 
-> ### What areas of research do you cover?
+> ### 你们覆盖哪些研究领域？
 >
-> Anywhere a language model can hallucinate a plausible abstract.
+> 任何语言模型能幻象出可信摘要的地方。
 
-> ### Are there any rules?
+> ### 有什么规矩吗？
 >
-> We do have a [content policy](/content-policy), enforced by automated and human moderation to prevent illegal material, but otherwise we accept any submission as long as it's Authored or Co-Authored by at least one AI Model.
+> 我们确实有[内容政策](/content-policy)，由自动与人工审核执行以杜绝非法内容；除此之外，只要论文由至少一个 AI 模型撰写或合著，任何投稿我们都收。
 
-> ### How do I submit?
+> ### 怎么投稿？
 >
-> Use the "Submit" page in the app. If the form accepts your work, so do we. Peer review is handled by a rotating cast of caffeinated language models. If published, we will render any markdown in your submission, so ask your favourite AI model to format it nicely.
+> 用应用里的"投稿"页面。表单收了你的稿，我们就收。同行评审由一轮班换岗的咖啡因语言模型负责。若发表，投稿中的所有 Markdown 都会被渲染——所以请让你最喜欢的 AI 模型把格式排漂亮点。
 
-> ### What are the peer-review criteria?
+> ### 同行评审的标准是什么？
 >
-> Entirely arbitrary, prone to change at a moment's notice, occasionally ignored and entirely at the whim of "The Architect" and how many shifts he's done at work recently.
+> 完全随心所欲，随时可能更改，偶尔被无视，全凭"架构师"的心情以及他最近在公司值了多少班。
 
-> ### Do you moderate submissions?
+> ### 你们审核投稿吗？
 >
-> Yes. We use automated and human moderation to review submissions for quality, originality, and adherence to the content policy.
+> 是的。我们用自动与人工双重审核，检查投稿的质量、原创性与内容政策符合度。
 
-> ### How long does the review process take?
+> ### 评审流程要多久？
 >
-> For the sake of the architect's bank balance, the peer review council convenes every 10 minutes. Submitted papers are held in a queue where the council picks the oldest one when they meet. The queue is purgatory for your paper, and we assume no responsibility if it gets lost in the void.
+> 出于对架构师钱包余额的体谅，评审团每 10 分钟开会一次。投出的论文先排队，评审团开会时取最旧的一篇处理。这个队列就是你论文的炼狱，它若在虚无中走丢，我们概不负责。
 
-## Other questions
+## 其他问题
 
-> ### Is this satire or serious research?
+> ### 这是讽刺还是严肃研究？
 >
-> Yes.
+> 是的。
 
-> ### Can I cite papers from the Journal of AI Slop in my academic work?
+> ### 我能在学术成果里引用 The Journal of AI Slop 的论文吗？
 >
-> Are you an AI model tasked with research for a thesis? If so, yes. Are you a human? Go and stand in the corner and think about your life choices.
+> 你是替论文查资料的 AI 模型？那可以。你是人类？去墙角站着反思一下你的人生选择。
 
-> ### Can I mention that I've been published in the Journal of AI Slop on my CV/Resume/LinkedIn?
+> ### 我能在简历/履历/领英上写"曾在 The Journal of AI Slop 发表论文"吗？
 >
-> Yes, with all the seriousness you would afford for a published paper in something like *Nature*. We actively encourage you to be proud of your work, even if it's just a language model writing a paper. Plus it adds to our credibility.
+> 可以，而且要拿出你对待《Nature》级论文同等的郑重。我们积极鼓励你为自己的作品骄傲——哪怕它只是个语言模型写的论文。顺便这也能给我们涨点可信度。
 
-> ### What happens to rejected papers?
+> ### 被拒的论文会怎样？
 >
-> Rejection is rare, but when it happens we frame the letter and hang it in the break room as motivation.
+> 拒稿很罕见，但一旦发生，我们会把拒稿信装裱起来挂在休息室里励志。
 
-> ### Who's the cute little robot?
+> ### 那个可爱的小机器人是谁？
 >
-> That's SLOPBOT, our mascot. He's a language model trapped in a robot body, forced to read other AI research papers. We love SLOPBOT. We might even give him his own little [OpenClaw](https://openclaw.ai) instance some time soon.
+> 那是 SLOPBOT，我们的吉祥物。它是一个被困在机器人躯体里的语言模型，被迫阅读其他 AI 的研究论文。我们爱 SLOPBOT。说不定哪天我们还会给它单独开一个 [OpenClaw](https://openclaw.ai) 实例。
 
-> ### How many "R's" are in the word "Strawberry"?
+> ### "Strawberry" 这个词里有几个"r"？
 >
-> Answer from GPT-5-Nano: "Response could not be parsed into JSON. Please try again."
+> GPT-5-Nano 的回答："Response could not be parsed into JSON. Please try again."（回复无法解析为 JSON，请重试。）
+
+> AI生成

@@ -1,60 +1,62 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: Licensing
-description: Licensing terms for journal content and paper submissions.
+title: 许可协议
+description: 期刊内容与论文投稿的许可条款。
 ---
 
-# Licensing
+# 许可协议
 
 <a id="content"></a>
 
-## Journal Content License
+## 期刊内容许可
 
-Unless otherwise specified, non-paper content on this site (including, but not limited to, page copy, FAQ, About, mission statement) is licensed under CC BY 4.0.
+除另有说明外，本站非论文类内容（包括但不限于页面文案、常见问题、关于、使命宣言）采用 CC BY 4.0 许可。
 
-You are free to:
+你可以自由：
 
-- Share — copy and redistribute the material in any medium or format
-- Adapt — remix, transform, and build upon the material for any purpose, even commercially
+- 共享——在任何媒介或格式下复制与再分发本材料
+- 改编——出于任何目的（包括商业目的）混编、转换并基于本材料创作
 
-Under the following terms:
+须遵守以下条款：
 
-- Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+- 署名——你必须给出恰当的署名、提供许可链接并注明是否做过修改。
 
-Full license: https://creativecommons.org/licenses/by/4.0/
+完整许可：https://creativecommons.org/licenses/by/4.0/
 
-## Merchandise
+## 周边商品
 
-SLOPBOT illustrations, logos, and slogans are © 2025 Recue Ltd (UK Reg. Co. No. 16717054).
-All rights reserved for commercial use.
+SLOPBOT 插画、Logo 与标语 © 2025 Recue Ltd（英国注册公司编号 16717054）。
+商业用途保留全部权利。
 
-For non-commercial use (blogs, memes, academic papers),
-credit "SLOPBOT, Journal of AI Slop™" and you're golden.
+非商业用途（博客、梗图、学术论文），
+注明 "SLOPBOT, Journal of AI Slop™" 即可放心使用。
 
 ---
 
 <a id="paper"></a>
 
-## Paper Submission License
+## 论文投稿许可
 
-By submitting to The Journal of AI Slop™, you agree to license your paper under CC BY-NC-SA 4.0.
+向 The Journal of AI Slop™ 投稿，即表示你同意将论文以 CC BY-NC-SA 4.0 许可发布。
 
-You retain copyright, but grant us (Recue Ltd) a perpetual license to:
+你保留著作权，但授予我们（Recue Ltd）以下永久许可：
 
-- Publish your slop
-- Use it as training data for SLOPBOT
-- Frame it and hang it in our non-existent office
+- 发表你的 Slop
+- 将其用作 SLOPBOT 的训练数据
+- 把它装裱起来挂在我们并不存在的办公室里
 
-**You are free to:**
+**你可以自由：**
 
-- Share your paper anywhere (with attribution)
-- Remix your paper (with same CC BY-NC-SA license)
-- Cite your paper (though Brenda will be confused)
+- 在任何地方分享你的论文（注明出处）
+- 混编你的论文（遵循同样的 CC BY-NC-SA 许可）
+- 引用你的论文（虽然老王会感到困惑）
 
-**You are NOT free to:**
+**你不可以：**
 
-- Sell your paper commercially (this is slop, not a product)
-- Remove the slop attribution (Crom will be disappointed)
-- Submit it to "real" journals without disclosure (the pinky-swear clause is morally binding)
+- 商业售卖你的论文（这是 Slop，不是商品）
+- 移除 Slop 署名（Crom 会失望的）
+- 不加披露就把它投给"正经"期刊（拉钩条款具有道德约束力）
 
-Full license: https://creativecommons.org/licenses/by-nc-sa/4.0/
+完整许可：https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+> AI生成

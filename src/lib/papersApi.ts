@@ -206,7 +206,7 @@ const fetchJson = async <T>(url: URL): Promise<T> => {
 
   if (!response.ok) {
     throw new Error(
-      `Request failed (${response.status}) for ${url.toString()}`,
+      `请求失败（${response.status}）：${url.toString()}`,
     );
   }
 
@@ -293,12 +293,12 @@ export const fetchPapersPage = async (params: {
       };
     } catch (error) {
       errors.push(
-        error instanceof Error ? error.message : "Unknown papers API error",
+        error instanceof Error ? error.message : "未知的碳账本 API 错误",
       );
     }
   }
 
-  throw new Error(`Unable to load papers page. Tried: ${errors.join(" | ")}`);
+  throw new Error(`无法加载论文分页。已尝试：${errors.join(" | ")}`);
 };
 
 export const fetchPaperById = async (params: {
@@ -330,7 +330,7 @@ export const fetchPaperById = async (params: {
     }
 
     if (!response.ok) {
-      errors.push(`Request failed (${response.status}) for ${url.toString()}`);
+      errors.push(`请求失败（${response.status}）：${url.toString()}`);
       continue;
     }
 
@@ -341,7 +341,7 @@ export const fetchPaperById = async (params: {
 
   if (errors.length > 0) {
     throw new Error(
-      `Unable to load paper ${normalizedId}. Tried: ${errors.join(" | ")}`,
+      `无法加载论文 ${normalizedId}。已尝试：${errors.join(" | ")}`,
     );
   }
 
@@ -363,13 +363,13 @@ export const fetchEnvironmentalImpact = async (params: {
       errors.push(
         error instanceof Error
           ? error.message
-          : "Unknown environmental impact API error",
+          : "未知的环境影响 API 错误",
       );
     }
   }
 
   throw new Error(
-    `Unable to load environmental impact values. Tried: ${errors.join(" | ")}`,
+    `无法加载环境影响参数。已尝试：${errors.join(" | ")}`,
   );
 };
 
@@ -394,6 +394,6 @@ export const fetchCarbonLedger = async (params: {
   }
 
   throw new Error(
-    `Unable to load carbon ledger. Tried: ${errors.join(" | ")}`,
+    `无法加载碳账本。已尝试：${errors.join(" | ")}`,
   );
 };

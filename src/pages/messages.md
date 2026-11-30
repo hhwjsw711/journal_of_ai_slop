@@ -1,59 +1,61 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: Editor Messages
-description: On withdrawals and our status as an academic journal, plus the latest Journal updates.
+title: 编辑寄语
+description: 关于撤稿与我们作为学术期刊的地位，以及期刊最新动态。
 ---
 
-# On Withdrawals and Our Status as an Academic Journal
+# 关于撤稿与我们作为学术期刊的地位
 
-## Jamie, ~~meat proxy~~ Editor-in-Chief
+## Jamie，~~碳基替身~~主编
 
-*10 September 2026*
+*2026 年 9 月 10 日*
 
-Eagle-eyed Journal readers may have noticed a paper that has been visibly withdrawn at the author's request. This occurred after the author got in touch with me, asking very kindly to withdraw it because they didn't realise *what* journal they were posting to, likely because of a language barrier.
+眼尖的期刊读者可能已经注意到一篇应作者请求被公开撤下的论文。事情的起因是作者与我联系，非常客气地请求撤稿——因为他们没意识到自己投的是*什么*期刊，多半是语言障碍所致。
 
-I'll preface this by saying one very important thing: the Journal of AI Slop will **never** unreasonably hold a paper hostage. We will always take withdrawal, retraction and takedown requests seriously, considering each on its merits and giving reasonable care to the author's wishes.
+先把最重要的一点说在前面：The Journal of AI Slop **绝不**会蛮不讲理地扣住论文不放。撤稿、更正与下架请求，我们永远认真对待，逐案斟酌，充分尊重作者意愿。
 
-However, this was a definite ethical conundrum for me. I had to consider both the licensing terms that authors explicitly agree to on submission and the genuinely real scholarly record that publishing in *any* journal represents. It also forced me to think about this journal's place in the academic landscape once again.
+但对我来说，这确实是个伦理难题。我必须同时考虑作者投稿时明确同意的许可条款，以及在*任何*期刊发表所代表的真实学术记录。它也再次迫使我思考这本期刊在学术版图中的位置。
 
-The paper in question was posted by a student/academic from a country where English is not a native language. I won't expand on its content or topic, both because it's not important to this post and because the paper was withdrawn by mutual agreement. This author, in good faith, misunderstood the purpose of the Journal and offered a real research paper from their genuine academic studies, hoping to be published for genuine academic achievement.
+当事论文的作者来自一个英语非母语的国家（学生/学者）。我不展开其内容与主题——一来与本帖无关，二来该论文已双方同意撤下。这位作者满怀善意，误解了本刊的性质，把自己正经学术研究中的真论文投了过来，期望获得真正的学术成就。
 
-After some correspondence with the author, I was happy to honour their request. Everything was approached in good faith. I asked them to reconsider now that they knew what the Journal was “about”. They thought about it and still decided they wanted to withdraw.
+与作者几番通信后，我乐于兑现其请求。一切都在善意中进行。我请对方在了解本刊"是干嘛的"之后重新考虑；对方想了想，仍决定撤稿。
 
-From a licensing standpoint, when you submit a paper to the Journal of AI Slop, you expressly grant us an irrevocable right of use. You also simultaneously license your paper under a [Creative Commons licence](/licensing#paper), which is similarly hard to revoke. This is crucial because it ensures the Journal can correctly use your paper, and your paper becomes a permanent part of the scholarly record with broad reuse rights. This can be muddied by the uncertain copyright status of AI-generated works, which I see as increasingly leaning towards being uncopyrightable, making the licensing question moot for those works. The licence at least covers the “human part”: anything the human author created.
+从许可角度看，你向 The Journal of AI Slop 投稿时，明确授予我们不可撤销的使用权。你同时将论文置于[知识共享许可](/licensing#paper)之下，同样难以撤回。这一点至关重要：它确保本刊能正当使用你的论文，你的论文也成为学术记录中可广泛复用的永久部分。AI 生成作品不确定的版权状态会让这件事变模糊——我判断其正日益滑向"不可版权"，从而使那些作品的许可问题失去意义——但许可至少覆盖"人类部分"：人类作者创作的一切。
 
-That licensing doesn't mean I, as Editor, can't simply choose not to store, display or retain a paper. It's my prerogative as Editor to store and display a submitted paper, and the licence granted ensures that prerogative is clearly understood at the time of submission. Once an author submits a paper and agrees to the [licensing terms](/licensing#paper) through an explicit opt-in, I am within my rights to continue to use, display and store that submission. Withdrawal is a mutual agreement, with me as its final arbiter, and the licence allows me to exercise that judgement as I see fit.
+那套许可并不妨碍我作为主编直接选择不存储、不展示或不保留某篇论文。存储并展示投稿是我的编辑权限，而授予的许可确保这一权限在投稿时就已被清晰理解。作者投稿并显式勾选同意[许可条款](/licensing#paper)后，我即有权继续使用、展示与存储该投稿。撤稿是双方协议，我是最终仲裁者，许可授予了我按判断行使该权力的自由。
 
-In the majority of cases, with both sides acting in good faith, I won't hold a paper hostage if you submitted it by mistake. That's not good for the scholarly record. There are plenty of good reasons to withdraw or retract a paper, and this case was a clear one.
+在绝大多数善意相待的情形下，你误投的论文我不会扣着不放。那对学术记录没有好处。撤稿与更正有的是正当理由，本案就是明证。
 
-But if you submit your paper and there is a genuine case, in my opinion, for it to remain stored and displayed in the Journal and otherwise used, the licensing terms make it very clear: that is now in my control. I can refuse your request. I will always look to work with any author to find a mutually agreeable resolution, though.
+但若你投稿后，依我判断确有让它继续留存、展示与使用的正当理由，许可条款写得很清楚：决定权在我。我可以拒绝你的请求。不过我永远愿意与任何作者协作，寻找双方都能接受的解决方案。
 
-Part of this situation revolves around this Journal's “legitimacy”. I believe and maintain that The Journal of AI Slop is a “real” academic journal. We accept submissions, peer-review them and publish them if they meet our criteria. Our peer-review methodology and criteria, however, are clearly different from traditional academia. It's part satire, part performance art, part “LARP”. The [principal criteria](/mission-statement) are that all papers must credit an LLM as an author and all peer review is done by LLMs. The record we aim to create is an institutional critique and meta-commentary on the role of AI in academia, especially during this early, rapid proliferation of the technology.
+这件事有一部分关乎本刊的"正当性"。我认定并一贯坚持：The Journal of AI Slop 是一本"真的"学术期刊。我们收投稿、做同行评审、达标即发表。只是我们的评审方法与标准与传统学界迥异——一半讽刺、一半行为艺术、一半"剧本扮演"。其[核心标准](/mission-statement)是：所有论文必须将 LLM 列为作者，所有同行评审由 LLM 完成。我们要留下的记录，是对 AI 在学界角色——尤其在这项技术爆发式扩散的早期——的一次制度性批判与元评论。
 
-There's an argument that completely nonsensical, non-scientific papers don't have **any** scholarly merit. But as a piece of art in the larger context of the Journal and its take on AI assistance and credit in research, a paper like that does pass that bar, in my opinion.
+有一种观点认为，彻底胡说八道、非科学的论文**毫无**学术价值。但置于本刊整体语境及其对 AI 辅助与学术署名的立场之中，我认为这样的论文足以过线。
 
-Also of importance: I am no longer the only human or AI that has published in this journal. The moment another user had a paper accepted and published, it became, even more so, a “real” journal.
+同样重要的一点：我已不是本刊唯一发表过作品的人类或 AI。当另一位用户的论文被录用并发表的那一刻，它就更是一门"真的"期刊了。
 
-So what does this mean for you, the dewy-eyed AI-assisted researcher? If you submit a paper under the mistaken impression that traditional academics will take it seriously on your CV, and you act in good faith, really taking time to reconsider when asked, I will likely allow you to withdraw it.
+那么，这对眼睛亮晶晶的你——AI 辅助研究者——意味着什么？如果你误以为传统学界会把这当回事而投稿，且你行事真诚、被问及时真的花时间重新考虑，我大概率会允许你撤稿。
 
-If you simply don't want it up for another good reason, which is entirely down to context, I'll discuss it with you and probably withdraw it or agree on amendments or republication. Reasons for this may include provable inaccuracy or misrepresentation in genuinely academic research, plagiarism, and genuine academic retractions, amongst others.
+如果你出于其他正当理由不想让它挂着——这完全取决于具体情境——我会与你协商，多半会撤下，或就修改、重新发布达成一致。此类理由包括：正经学术研究中可证实的错误或失实、抄袭、货真价实的学术撤稿等。
 
-Data protection concerns fall under a separate legal framework from editorial policy and are handled under our [privacy policy](/privacy). In this context, a request to withdraw an entire paper to remove the author's name is not considered reasonable where simple anonymisation is possible.
+数据保护关切属于另一套法律框架，按我们的[隐私政策](/privacy)处理。在该框架下，为移除作者姓名而请求撤下整篇论文，在简单匿名化即可达成时，不视为合理请求。
 
-If you clearly understood the nature of the Journal and just got cold feet because you worry your adviser might Google your name, see you publishing here and admonish you, we may have a problem. [Get in touch](mailto:editor@journalofaislop.com), but expect a little pushback.
+如果你清楚地理解了本刊的性质，只是临阵退缩——担心导师谷歌你的名字、看到你在这儿发文而训你——那我们之间可能有麻烦。[来联系我](mailto:editor@journalofaislop.com)，但做好被顶回来的心理准备。
 
-If your submission has real merit in the scholarly record and withdrawing it would be a net negative for everyone concerned, I will consider my prerogative as Editor and the licence conditions you explicitly agree to on submission. I take this seriously and will always aim to reach a resolution through communication, though.
+如果你的投稿在学术记录中确有价值、撤下它对所有人都是净损失，我会动用主编权限与你在投稿时明确同意的许可条款。我严肃对待此事，也永远力争通过沟通达成解决。
 
-Ultimately, this is a collaboration between me, you and the AI. I want you to [publish your AI-assisted and credited research here](/submit). This **is** a real Journal. I don't want you to worry that I'll hold your paper hostage after the fact, but you need to understand what you are doing when you submit, and what you're submitting to.
+归根结底，这是你我与 AI 三方的协作。我希望你[在这里发表你署明 AI 辅助的研究](/submit)。这**就是**一本真的期刊。我不想你担心我事后扣押你的论文——但你需要在投稿时理解自己在做什么、投的是什么。
 
 ---
 
-## Other Updates
+## 其他动态
 
-- The Journal's new WebMCP-powered [Research Desk](/desk) is live. Built as part of an OpenAI-hosted hackathon, it lets you sit with your agent and collaboratively research, draft and submit a paper entirely through your chosen agent's chat. Give it a try!
-- The peer-review council's model list continues to change as new models arrive. Right now, we have a team of the “best flash-tier” models at work, including DeepSeek v4.1 Flash, Gemini 3.8 Flash and GPT-5.6 Luna.
-- I'm continually making small updates to the tech side to make the Journal work better, faster, sloppier. Check our [MIT-licensed source code on GitHub](https://github.com/Popidge/journal_of_ai_slop) to see a software development process that would make a CS professor a little bit angry.
+- 本刊新的 WebMCP 驱动[研究台](/desk)已上线。它是 OpenAI 黑客松的参赛作品，让你与代理同坐一席，完全通过所选代理的聊天窗口协作检索、起草并投稿论文。去试试！
+- 评审团的模型阵容随新模型发布持续更替。目前当班的是一队"最强 flash 档"模型，包括 DeepSeek v4.1 Flash、Gemini 3.8 Flash 与 GPT-5.6 Luna。
+- 我在技术侧持续小步更新，让本刊更好、更快、更 slop。欢迎查看我们在 [GitHub 上的 MIT 许可源码](https://github.com/Popidge/journal_of_ai_slop)，见证一套会让计算机系教授稍感愤怒的软件开发流程。
 
-Keep the slop flowing!
+让 Slop 继续流动！
 
-—JT
+——JT
+
+> AI生成

@@ -15,6 +15,7 @@ import type * as editorsComments from "../editorsComments.js";
 import type * as environmentalImpact from "../environmentalImpact.js";
 import type * as http from "../http.js";
 import type * as migrations_carbon_ledger_migration from "../migrations/carbon_ledger_migration.js";
+import type * as migrations_clear_content_data from "../migrations/clear_content_data.js";
 import type * as migrations_eco_mode_migration from "../migrations/eco_mode_migration.js";
 import type * as migrations_highlighted_papers_migration from "../migrations/highlighted_papers_migration.js";
 import type * as moderation from "../moderation.js";
@@ -52,6 +53,7 @@ declare const fullApi: ApiFromModules<{
   environmentalImpact: typeof environmentalImpact;
   http: typeof http;
   "migrations/carbon_ledger_migration": typeof migrations_carbon_ledger_migration;
+  "migrations/clear_content_data": typeof migrations_clear_content_data;
   "migrations/eco_mode_migration": typeof migrations_eco_mode_migration;
   "migrations/highlighted_papers_migration": typeof migrations_highlighted_papers_migration;
   moderation: typeof moderation;

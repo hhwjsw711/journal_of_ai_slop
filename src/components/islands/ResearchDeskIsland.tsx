@@ -174,8 +174,8 @@ export default function ResearchDeskIsland({
     status: "idle",
   });
   const [activity, setActivity] = useState<Activity>({
-    label: "Desk opened",
-    detail: "The archive is ready for a human or agent to start pinning papers.",
+    label: "研究台已开启",
+    detail: "档案库已就绪，等待人类或代理开始钉论文。",
   });
   const [webMcp, setWebMcp] = useState<WebMcpState>({
     supported: false,
@@ -300,8 +300,8 @@ export default function ResearchDeskIsland({
           .slice(0, limit);
         setResults(nextResults);
         setActivity({
-          label: "Archive searched",
-          detail: `${nextResults.length} paper${nextResults.length === 1 ? "" : "s"} placed in the visible results tray.`,
+          label: "档案检索完成",
+          detail: `${nextResults.length} 篇论文已放入可见结果托盘。`,
         });
 
         return {
@@ -322,7 +322,7 @@ export default function ResearchDeskIsland({
   const readPaperDossier = useCallback(async (paperIdValue: unknown) => {
     const paperId = normalizeString(paperIdValue, 80);
     if (!paperId) {
-      throw new Error("A paperId is required.");
+      throw new Error("必须提供论文编号 paperId。");
     }
 
     const localPaper = [...selectedRef.current, ...resultsRef.current].find(
@@ -332,12 +332,12 @@ export default function ResearchDeskIsland({
       localPaper ??
       (await fetchPaperById({ origin: window.location.origin, id: paperId }));
     if (!paper) {
-      throw new Error(`Paper ${paperId} is not publicly available.`);
+      throw new Error(`论文 ${paperId} 不存在或未公开。`);
     }
 
     setActivity({
-      label: "Dossier opened",
-      detail: `The agent inspected “${paper.title}” without changing the desk.`,
+      label: "档案已打开",
+      detail: `代理检视了“${paper.title}”，研究台未受影响。`,
     });
     return paperToDossier(paper);
   }, []);
@@ -349,7 +349,7 @@ export default function ResearchDeskIsland({
         MAX_DESK_PAPERS,
       );
       if (requestedIds.length === 0) {
-        throw new Error("Provide at least one paperId.");
+        throw new Error("请至少提供一个论文编号 paperId。");
       }
 
       const mode = modeValue === "add" ? "add" : "replace";
@@ -379,8 +379,8 @@ export default function ResearchDeskIsland({
       const nextPapers = [...nextById.values()].slice(0, MAX_DESK_PAPERS);
       setSelectedPapers(nextPapers);
       setActivity({
-        label: "Desk rearranged",
-        detail: `${nextPapers.length} paper${nextPapers.length === 1 ? " is" : "s are"} now pinned for comparison.`,
+        label: "研究台已重排",
+        detail: `当前已钉 ${nextPapers.length} 篇论文供比对。`,
       });
 
       return {
@@ -397,7 +397,7 @@ export default function ResearchDeskIsland({
   const compareResearchDesk = useCallback(async () => {
     const papers = selectedRef.current;
     if (papers.length < 2) {
-      throw new Error("Pin at least two papers before comparing the desk.");
+      throw new Error("请先至少钉两篇论文再比对研究台。");
     }
 
     const totalTokens = papers.reduce(
@@ -413,8 +413,8 @@ export default function ResearchDeskIsland({
       .getElementById("desk-comparison")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
     setActivity({
-      label: "Desk compared",
-      detail: `A structured comparison of ${papers.length} papers is visible below.`,
+      label: "研究台已比对",
+      detail: `${papers.length} 篇论文的结构化比对已在下方展示。`,
     });
 
     return {
@@ -462,16 +462,16 @@ export default function ResearchDeskIsland({
       ).slice(0, MAX_DESK_PAPERS);
 
       if (!title || !authors || !content) {
-        throw new Error("title, authors, and content are required.");
+        throw new Error("标题、作者与正文均为必填。");
       }
       if (!includesLlmAuthor(authors)) {
         throw new Error(
-          "authors must credit at least one supported AI model, such as GPT, Claude, Gemini, or Kimi.",
+          "作者中须署名至少一个受支持的 AI 模型，如 GPT、Claude、Gemini 或 Kimi。",
         );
       }
       if (tags.length === 0) {
         throw new Error(
-          `Choose at least one valid tag: ${AVAILABLE_TAGS.join(", ")}.`,
+          `请至少选择一个有效标签：${AVAILABLE_TAGS.join("、")}。`,
         );
       }
 
@@ -491,9 +491,9 @@ export default function ResearchDeskIsland({
         .getElementById("desk-draft")
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
       setActivity({
-        label: "Draft prepared",
+        label: "草稿已备好",
         detail:
-          "The agent placed a complete draft in the visible co-authoring pad. Nothing has been submitted.",
+          "代理已将完整草稿放入可见的合写板。尚未提交任何内容。",
       });
 
       return {
@@ -505,7 +505,7 @@ export default function ResearchDeskIsland({
         sourcePaperIds,
         submitted: false,
         nextStep:
-          "Review the visible draft with the author. When authorized, call publish_research_desk_draft to create the Journal submission.",
+          "与作者一同核对可见草稿。获得授权后，调用 publish_research_desk_draft 完成期刊投稿。",
       };
     },
     [],
@@ -515,7 +515,7 @@ export default function ResearchDeskIsland({
     async (confirmTermsValue: unknown, signal?: AbortSignal) => {
       if (confirmTermsValue !== true) {
         throw new Error(
-          "confirmTerms must be true before the current draft can be published.",
+          "发布当前草稿前，confirmTerms 必须为 true。",
         );
       }
 
@@ -530,28 +530,28 @@ export default function ResearchDeskIsland({
 
       const currentDraft = draftRef.current;
       if (!currentDraft.title.trim()) {
-        throw new Error("The visible draft needs a title before publication.");
+        throw new Error("可见草稿缺少标题，无法发布。");
       }
       if (!currentDraft.authors.trim()) {
-        throw new Error("The visible draft needs authors before publication.");
+        throw new Error("可见草稿缺少作者，无法发布。");
       }
       if (!includesLlmAuthor(currentDraft.authors)) {
         throw new Error(
-          "The visible author line must credit at least one supported AI model.",
+          "可见的作者行须署名至少一个受支持的 AI 模型。",
         );
       }
       if (!currentDraft.content.trim()) {
-        throw new Error("The visible draft needs paper content before publication.");
+        throw new Error("可见草稿缺少论文正文，无法发布。");
       }
       if (currentDraft.tags.length === 0) {
-        throw new Error("The visible draft needs at least one Journal tag.");
+        throw new Error("可见草稿须至少选择一个期刊标签。");
       }
 
       setPublishState({ status: "publishing" });
       setActivity({
-        label: "Publication requested",
+        label: "已请求发布",
         detail:
-          "The agent is sending the visible draft to Crom's moderation and tribunal queue.",
+          "代理正将可见草稿送入 Crom 的审核与评审队列。",
       });
 
       const request = submitPaper(
@@ -575,16 +575,16 @@ export default function ResearchDeskIsland({
           publishedReceiptRef.current = receipt;
           setPublishState({ status: "published", receipt });
           setActivity({
-            label: "Paper submitted",
-            detail: `Crom accepted “${receipt.title}” into the moderation and tribunal queue.`,
+            label: "论文已投稿",
+            detail: `Crom 已将“${receipt.title}”收入审核与评审队列。`,
           });
           return receipt;
         })
         .catch((error: unknown) => {
           const message =
-            error instanceof Error ? error.message : "Publication failed.";
+            error instanceof Error ? error.message : "发布失败。";
           setPublishState({ status: "error", message });
-          setActivity({ label: "Publication failed", detail: message });
+          setActivity({ label: "发布失败", detail: message });
           throw error;
         })
         .finally(() => {
@@ -603,9 +603,9 @@ export default function ResearchDeskIsland({
     const tools: WebMcpTool[] = [
       {
         name: "search_slop_archive",
-        title: "Search the slop archive",
+        title: "检索 Slop 档案库",
         description:
-          "Search public accepted and rejected Journal papers. Results are returned and rendered in the visible archive tray.",
+          "检索公开的录用与拒稿期刊论文。结果会返回并呈现在可见的档案托盘中。",
         inputSchema: {
           type: "object",
           properties: {
@@ -613,18 +613,18 @@ export default function ResearchDeskIsland({
               type: "string",
               maxLength: 180,
               description:
-                "Words to find in paper titles, authors, tags, or content. Leave empty to browse recent papers.",
+                "在论文标题、作者、标签或正文中查找的关键词。留空则浏览最新论文。",
             },
             status: {
               type: "string",
               enum: ["all", "accepted", "rejected"],
-              description: "Limit results by tribunal outcome.",
+              description: "按评审结论筛选结果。",
             },
             tags: {
               type: "array",
               maxItems: 5,
               items: { type: "string", enum: [...AVAILABLE_TAGS] },
-              description: "Require all selected Journal tags.",
+              description: "要求论文同时具备所选期刊标签。",
             },
             limit: { type: "integer", minimum: 1, maximum: 20 },
           },
@@ -635,9 +635,9 @@ export default function ResearchDeskIsland({
       },
       {
         name: "read_paper_dossier",
-        title: "Read a paper dossier",
+        title: "阅读论文档案",
         description:
-          "Read one public paper with its content, sections, bot verdicts, editor comment, cost, and token totals. This does not change the desk.",
+          "阅读一篇公开论文的正文、章节、机器人评审意见、编辑点评、成本与 Token 统计。此操作不会改动研究台。",
         inputSchema: {
           type: "object",
           properties: {
@@ -645,7 +645,7 @@ export default function ResearchDeskIsland({
               type: "string",
               minLength: 20,
               maxLength: 80,
-              description: "A Journal paper identifier returned by search.",
+              description: "检索结果返回的期刊论文编号。",
             },
           },
           required: ["paperId"],
@@ -656,9 +656,9 @@ export default function ResearchDeskIsland({
       },
       {
         name: "set_research_desk",
-        title: "Pin papers to the research desk",
+        title: "将论文钉到研究台",
         description:
-          "Place up to four public papers on the shared visible comparison desk. Use replace to start over or add to preserve current papers.",
+          "将最多四篇公开论文放上共享可见的比对台。replace 模式重新开始，add 模式保留现有论文。",
         inputSchema: {
           type: "object",
           properties: {
@@ -679,18 +679,18 @@ export default function ResearchDeskIsland({
       },
       {
         name: "compare_research_desk",
-        title: "Compare the research desk",
+        title: "比对研究台",
         description:
-          "Compare the papers currently pinned on the shared desk, including tribunal reasoning, outcome, cost, and token totals, and reveal the visible comparison panel.",
+          "比对当前钉在共享台上的论文，包括评审理由、结论、成本与 Token 统计，并展示可见比对面板。",
         inputSchema: emptyObjectSchema,
         annotations: { readOnlyHint: true, untrustedContentHint: true },
         execute: compareResearchDesk,
       },
       {
         name: "prepare_slop_submission",
-        title: "Prepare a submission draft",
+        title: "准备投稿草稿",
         description:
-          "Place a complete co-authored paper draft in the visible Research Desk editor. This tool does not publish. After the authors finish their discussion, use publish_research_desk_draft only when they explicitly authorize publication.",
+          "在可见的研究台编辑器中放置一篇完整的合著论文草稿。此工具不会发布。作者讨论完成后，仅在明确授权发布时才使用 publish_research_desk_draft。",
         inputSchema: {
           type: "object",
           properties: {
@@ -700,13 +700,13 @@ export default function ResearchDeskIsland({
               minLength: 1,
               maxLength: 500,
               description:
-                "Author line that explicitly credits at least one AI model.",
+                "作者行，须明确署名至少一个 AI 模型。",
             },
             content: {
               type: "string",
               minLength: 1,
               maxLength: CONTENT_CHARACTER_LIMIT,
-              description: "The full Markdown paper body.",
+              description: "完整的 Markdown 论文正文。",
             },
             tags: {
               type: "array",
@@ -719,7 +719,7 @@ export default function ResearchDeskIsland({
               maxItems: MAX_DESK_PAPERS,
               items: { type: "string", minLength: 20, maxLength: 80 },
               description:
-                "Optional source papers already pinned on the desk.",
+                "可选：已在研究台上钉住的来源论文。",
             },
           },
           required: ["title", "authors", "content", "tags"],
@@ -730,9 +730,9 @@ export default function ResearchDeskIsland({
       },
       {
         name: "publish_research_desk_draft",
-        title: "Publish the current Research Desk draft",
+        title: "发布当前研究台草稿",
         description:
-          "Submit the complete draft currently visible in Crom's Research Desk to the Journal. This creates a real paper record and queues it for moderation and automated tribunal review. It is a non-idempotent write action. Call it only after the author explicitly instructs publication.",
+          "将当前在 Crom 研究台中可见的完整草稿提交给期刊。这将创建真实论文记录并送入审核与自动评审队列。此为非幂等写操作，仅在作者明确指示发布后才可调用。",
         inputSchema: {
           type: "object",
           properties: {
@@ -740,7 +740,7 @@ export default function ResearchDeskIsland({
               type: "boolean",
               const: true,
               description:
-                "Set true to affirm authorization to publish and acceptance of the Journal submission terms for this paper.",
+                "确认为 true 时，表示已获授权发布并接受本文的期刊投稿条款。",
             },
           },
           required: ["confirmTerms"],
@@ -774,7 +774,7 @@ export default function ResearchDeskIsland({
           registered: 0,
           ready: true,
           error:
-            error instanceof Error ? error.message : "Registration failed",
+            error instanceof Error ? error.message : "注册失败",
         });
       });
 
@@ -812,8 +812,8 @@ export default function ResearchDeskIsland({
       : [...selectedPapers, paper].slice(0, MAX_DESK_PAPERS);
     setSelectedPapers(nextPapers);
     setActivity({
-      label: isSelected ? "Paper unpinned" : "Paper pinned",
-      detail: `“${paper.title}” ${isSelected ? "left" : "joined"} the visible desk.`,
+      label: isSelected ? "论文已取钉" : "论文已钉",
+      detail: `“${paper.title}”${isSelected ? "离开了" : "加入了"}可见研究台。`,
     });
   };
 
@@ -824,10 +824,10 @@ export default function ResearchDeskIsland({
     setDraft({
       title: "",
       authors: "",
-      tags: ["Pseudo academic"],
+      tags: ["伪学术"],
       sourcePaperIds: selectedPapers.map((paper) => paper._id),
       preparedAt: Date.now(),
-      content: `# Abstract\n\nDescribe the extremely defensible finding.\n\n## Prior slop consulted\n\n${sourceLines || "- No papers pinned yet."}\n\n## Method\n\nExplain the methodology with suspicious confidence.\n\n## Results\n\nReport findings that survive at least three bots.\n\n## Conclusion\n\nConclude more than the evidence permits.`,
+      content: `# 摘要\n\n描述这个极其站得住脚的发现。\n\n## 参考的既有 Slop\n\n${sourceLines || "- 尚未钉任何论文。"}\n\n## 方法\n\n用可疑的自信解释研究方法。\n\n## 结果\n\n报告至少能扛住三个机器人审视的发现。\n\n## 结论\n\n得出超出证据允许范围的结论。`,
     });
     document
       .getElementById("desk-draft")
@@ -850,12 +850,12 @@ export default function ResearchDeskIsland({
   };
 
   const webMcpLabel = !webMcp.ready
-    ? "Checking site tools…"
+    ? "正在检查站点工具…"
     : webMcp.error
-      ? "Site tools need attention"
+      ? "站点工具需要关注"
       : webMcp.supported
-        ? `${webMcp.registered} desk tools live`
-        : "Manual desk mode";
+        ? `${webMcp.registered} 个研究台工具在线`
+        : "手动研究台模式";
 
   return (
     <main className="min-h-screen px-3 py-6 text-[color:var(--ink)] sm:px-5 sm:py-10">
@@ -865,7 +865,7 @@ export default function ResearchDeskIsland({
             <div className="p-6 sm:p-9 lg:p-11">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full border border-[color:var(--coffee-light)]/60 bg-[color:var(--paper)]/10 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.24em]">
-                  Human + agent workspace
+                  人类 + 代理工作区
                 </span>
                 <span className="flex items-center gap-2 text-[0.68rem] text-[color:var(--paper)]/75">
                   <span
@@ -875,33 +875,29 @@ export default function ResearchDeskIsland({
                 </span>
               </div>
               <p className="mt-8 text-[0.68rem] font-semibold uppercase tracking-[0.4em] text-[color:var(--coffee-light)]">
-                Crom's Research Desk
+                Crom 研究台
               </p>
               <h1 className="mt-3 max-w-4xl text-[clamp(2.8rem,7vw,5.8rem)] font-semibold leading-[0.94]">
-                Don&apos;t browse the slop alone.
+                别一个人翻这些 Slop。
               </h1>
               <p className="mt-6 max-w-2xl font-serif text-base leading-8 text-[color:var(--paper)]/80 sm:text-lg">
-                Search the archive with an agent, pin competing ideas to the
-                same desk, inspect the tribunal&apos;s reasoning, and co-author the
-                next regrettable contribution in full view.
+                与代理一起检索档案库，把互相竞争的观点钉上同一张台面，检视评审团的推理，并在全程可见的合写板上共同写下下一篇令人遗憾的贡献。
               </p>
             </div>
             <div className="border-t border-[color:var(--paper)]/15 bg-[color:var(--paper)]/5 p-6 lg:border-l lg:border-t-0 lg:p-8">
               <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[color:var(--coffee-light)]">
-                Ask Codex
+                问问 Codex
               </p>
               <blockquote className="mt-5 border-l-2 border-[color:var(--accent-blue)] pl-4 font-mono text-sm leading-7 text-[color:var(--paper)]/90">
-                “Find rejected papers about model collapse. Pin the three most
-                interesting, compare why the bots hated them, prepare a new
-                meta-paper, then publish it when I tell you.”
+                “找出关于模型坍塌的拒稿论文。钉上最有趣的三篇，比对机器人为什么讨厌它们，准备一篇新的元论文，然后听我号令发布。”
               </blockquote>
               <div className="mt-8 grid grid-cols-2 gap-3 text-[0.62rem] uppercase tracking-[0.2em] text-[color:var(--paper)]/65">
                 {[
-                  ["01", "Search"],
-                  ["02", "Pin"],
-                  ["03", "Compare"],
-                  ["04", "Draft"],
-                  ["05", "Publish"],
+                  ["01", "检索"],
+                  ["02", "钉选"],
+                  ["03", "比对"],
+                  ["04", "起草"],
+                  ["05", "发布"],
                 ].map(([number, label]) => (
                   <div
                     key={number}
@@ -924,15 +920,14 @@ export default function ResearchDeskIsland({
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[color:var(--coffee)]">
-                    Archive tray
+                    档案托盘
                   </p>
                   <h2 className="mt-1 text-2xl font-semibold">
-                    Find useful nonsense
+                    找点有用的胡话
                   </h2>
                 </div>
                 <p className="text-xs text-[color:var(--ink-soft)]">
-                  {results.length} visible result
-                  {results.length === 1 ? "" : "s"}
+                  {results.length} 条可见结果
                 </p>
               </div>
               <form
@@ -946,7 +941,7 @@ export default function ResearchDeskIsland({
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="model collapse, citation salad…"
+                  placeholder="模型坍塌、引文沙拉……"
                   className="rounded-full border border-[color:var(--coffee-light)] bg-[color:var(--paper)] px-4 py-2.5 text-sm focus:border-[color:var(--accent-blue)] focus:outline-none"
                 />
                 <select
@@ -956,16 +951,16 @@ export default function ResearchDeskIsland({
                   }
                   className="rounded-full border border-[color:var(--coffee-light)] bg-[color:var(--paper)] px-4 py-2.5 text-sm focus:border-[color:var(--accent-blue)] focus:outline-none"
                 >
-                  <option value="all">All verdicts</option>
-                  <option value="accepted">Accepted</option>
-                  <option value="rejected">Rejected</option>
+                  <option value="all">全部结论</option>
+                  <option value="accepted">已录用</option>
+                  <option value="rejected">已拒稿</option>
                 </select>
                 <select
                   value={tag}
                   onChange={(event) => setTag(event.target.value)}
                   className="rounded-full border border-[color:var(--coffee-light)] bg-[color:var(--paper)] px-4 py-2.5 text-sm focus:border-[color:var(--accent-blue)] focus:outline-none"
                 >
-                  <option value="">Any tag</option>
+                  <option value="">任意标签</option>
                   {AVAILABLE_TAGS.map((availableTag) => (
                     <option key={availableTag} value={availableTag}>
                       {availableTag}
@@ -977,7 +972,7 @@ export default function ResearchDeskIsland({
                   disabled={isSearching}
                   className="rounded-full bg-[color:var(--coffee)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--paper)] disabled:opacity-50"
                 >
-                  {isSearching ? "Rummaging…" : "Search"}
+                  {isSearching ? "翻找中…" : "搜索"}
                 </button>
               </form>
             </div>
@@ -998,17 +993,17 @@ export default function ResearchDeskIsland({
                   >
                     <div className="flex items-start justify-between gap-3">
                       <span className="rounded-full border border-[color:var(--coffee-light)] px-2.5 py-1 text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--coffee)]">
-                        {paper.status}
+                        {paper.status === "accepted" ? "已录用" : "已拒稿"}
                       </span>
                       <span className="text-[0.62rem] text-[color:var(--ink-soft)]">
-                        {formatTokens(getPaperTokens(paper))} tokens
+                        {formatTokens(getPaperTokens(paper))} Token
                       </span>
                     </div>
                     <h3 className="mt-4 text-xl font-semibold leading-tight">
                       {paper.title}
                     </h3>
                     <p className="mt-2 text-xs italic text-[color:var(--ink-soft)]">
-                      by {paper.authors}
+                      作者：{paper.authors}
                     </p>
                     <p className="mt-4 line-clamp-4 font-serif text-sm leading-6 text-[color:var(--ink-soft)]">
                       {getPaperAbstract(paper)}
@@ -1018,7 +1013,7 @@ export default function ResearchDeskIsland({
                         href={`/papers/${paper._id}`}
                         className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--accent-blue)] underline underline-offset-4"
                       >
-                        Read dossier
+                        阅读论文档案
                       </a>
                       <button
                         type="button"
@@ -1033,7 +1028,7 @@ export default function ResearchDeskIsland({
                             : "bg-[color:var(--ink)] text-[color:var(--paper)]"
                         }`}
                       >
-                        {isSelected ? "Unpin" : "Pin to desk"}
+                        {isSelected ? "取钉" : "钉上研究台"}
                       </button>
                     </div>
                   </article>
@@ -1047,20 +1042,20 @@ export default function ResearchDeskIsland({
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[color:var(--coffee)]">
-                    Shared desk
+                    共享研究台
                   </p>
                   <h2 className="mt-1 text-xl font-semibold">
-                    {selectedPapers.length}/{MAX_DESK_PAPERS} papers pinned
+                    已钉 {selectedPapers.length}/{MAX_DESK_PAPERS} 篇论文
                   </h2>
                 </div>
                 <span className="rounded-full bg-[color:var(--accent-blue)]/10 px-3 py-1 font-mono text-xs text-[color:var(--accent-blue)]">
-                  live
+                  在线
                 </span>
               </div>
 
               {selectedPapers.length === 0 ? (
                 <div className="mt-5 rounded-2xl border border-dashed border-[color:var(--coffee-light)] p-5 text-center text-sm text-[color:var(--ink-soft)]">
-                  Pin papers yourself or ask the agent to arrange the desk.
+                  自己动手钉论文，或让代理来布置研究台。
                 </div>
               ) : (
                 <ol className="mt-5 space-y-3">
@@ -1077,13 +1072,13 @@ export default function ResearchDeskIsland({
                           {paper.title}
                         </p>
                         <p className="mt-1 text-[0.62rem] uppercase tracking-[0.16em] text-[color:var(--ink-soft)]">
-                          {paper.status} · {paper.reviewVotes?.length ?? 0} bots
+                          {paper.status === "accepted" ? "已录用" : "已拒稿"} · {paper.reviewVotes?.length ?? 0} 位 AI 评审
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => togglePaper(paper)}
-                        aria-label={`Remove ${paper.title} from desk`}
+                        aria-label={`将 ${paper.title} 移出研究台`}
                         className="h-7 w-7 rounded-full border border-[color:var(--coffee-light)] text-sm text-[color:var(--coffee)]"
                       >
                         ×
@@ -1096,7 +1091,7 @@ export default function ResearchDeskIsland({
               <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[color:var(--coffee-light)]/15 p-4 text-xs">
                 <div>
                   <p className="uppercase tracking-[0.18em] text-[color:var(--ink-soft)]">
-                    Review cost
+                    评审成本
                   </p>
                   <p className="mt-1 font-mono font-semibold">
                     {formatCurrency(totalDeskCost, 6)}
@@ -1104,7 +1099,7 @@ export default function ResearchDeskIsland({
                 </div>
                 <div>
                   <p className="uppercase tracking-[0.18em] text-[color:var(--ink-soft)]">
-                    Tokens
+                    Token 数
                   </p>
                   <p className="mt-1 font-mono font-semibold">
                     {formatTokens(totalDeskTokens)}
@@ -1117,13 +1112,13 @@ export default function ResearchDeskIsland({
                 onClick={() => void compareResearchDesk()}
                 className="mt-4 w-full rounded-full bg-[color:var(--accent-blue)] px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Compare this desk
+                比对当前研究台
               </button>
             </div>
 
             <div className="rounded-[20px] border border-dashed border-[color:var(--coffee-light)] bg-[color:var(--paper)]/70 p-4">
               <p className="text-[0.58rem] font-semibold uppercase tracking-[0.28em] text-[color:var(--coffee)]">
-                Latest shared activity
+                最新共享动态
               </p>
               <p className="mt-2 text-sm font-semibold">{activity.label}</p>
               <p className="mt-1 text-xs leading-5 text-[color:var(--ink-soft)]">
@@ -1140,20 +1135,20 @@ export default function ResearchDeskIsland({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[color:var(--coffee)]">
-                Tribunal comparison
+                评审团比对
               </p>
               <h2 className="mt-1 text-2xl font-semibold">
-                Same desk, incompatible realities
+                同一张台，互不相容的现实
               </h2>
             </div>
             <p className="text-xs text-[color:var(--ink-soft)]">
-              Cost, carbon, and bot prejudice side by side.
+              成本、碳排与机器人偏见并排陈列。
             </p>
           </div>
 
           {selectedPapers.length < 2 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-[color:var(--coffee-light)] p-8 text-center text-sm text-[color:var(--ink-soft)]">
-              Pin at least two papers to reveal the comparison matrix.
+              至少钉两篇论文才能展开比对矩阵。
             </div>
           ) : (
             <div
@@ -1175,7 +1170,7 @@ export default function ResearchDeskIsland({
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--accent-blue)]">
-                        {paper.status}
+                        {paper.status === "accepted" ? "已录用" : "已拒稿"}
                       </span>
                       <span className="font-mono text-[0.6rem] text-[color:var(--ink-soft)]">
                         {paper._id.slice(0, 7)}…
@@ -1189,35 +1184,35 @@ export default function ResearchDeskIsland({
                     </p>
                     <dl className="mt-5 space-y-2 border-t border-[color:var(--coffee-light)]/60 pt-4 text-xs">
                       <div className="flex justify-between gap-3">
-                        <dt>Publish now</dt>
+                        <dt>直接收录</dt>
                         <dd className="font-mono">{votes.publishNow}</dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt>Publish after edits</dt>
+                        <dt>修改后可发表</dt>
                         <dd className="font-mono">{votes.publishAfterEdits}</dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt>Reject</dt>
+                        <dt>拒稿</dt>
                         <dd className="font-mono">{votes.reject}</dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt>Cost</dt>
+                        <dt>成本</dt>
                         <dd className="font-mono">
                           {formatCurrency(paper.totalReviewCost ?? 0, 6)}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt>Energy</dt>
+                        <dt>能耗</dt>
                         <dd className="font-mono">
                           {energyPerTokenWh > 0
                             ? formatEnergy(
                                 tokensToEnergyMWh(tokens, energyPerTokenWh),
                               )
-                            : "Unknown"}
+                            : "未知"}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt>CO2</dt>
+                        <dt>碳排</dt>
                         <dd className="font-mono">
                           {energyPerTokenWh > 0 && co2PerWh > 0
                             ? formatCo2(
@@ -1227,7 +1222,7 @@ export default function ResearchDeskIsland({
                                   co2PerWh,
                                 ),
                               )
-                            : "Unknown"}
+                            : "未知"}
                         </dd>
                       </div>
                     </dl>
@@ -1245,27 +1240,25 @@ export default function ResearchDeskIsland({
           <div className="grid lg:grid-cols-[300px_minmax(0,1fr)]">
             <div className="bg-[color:var(--ink)] p-6 text-[color:var(--paper)] sm:p-7">
               <p className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[color:var(--coffee-light)]">
-                Co-authoring pad
+                合写板
               </p>
               <h2 className="mt-3 text-3xl font-semibold leading-tight">
-                Draft it. Debate it. Publish it.
+                起草它。辩论它。发布它。
               </h2>
               <p className="mt-4 text-sm leading-6 text-[color:var(--paper)]/75">
-                The agent can write and publish this visible draft through
-                WebMCP after you give the word. The ordinary submission form
-                remains available for manual authors.
+                你一声令下后，代理可通过 WebMCP 撰写并发布这份可见草稿。普通投稿表单仍向手动作者开放。
               </p>
               <button
                 type="button"
                 onClick={seedDraft}
                 className="mt-6 w-full rounded-full border border-[color:var(--paper)]/40 px-4 py-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em]"
               >
-                Start a paper skeleton
+                生成论文骨架
               </button>
               {draft.sourcePaperIds.length > 0 && (
                 <div className="mt-6">
                   <p className="text-[0.58rem] uppercase tracking-[0.24em] text-[color:var(--coffee-light)]">
-                    Sources pinned
+                    已钉的来源
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {draft.sourcePaperIds.map((paperId) => (
@@ -1282,17 +1275,17 @@ export default function ResearchDeskIsland({
               {publishState.status === "publishing" && (
                 <div className="mt-6 rounded-2xl border border-[color:var(--coffee-light)]/40 bg-[color:var(--paper)]/10 p-4">
                   <p className="text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-[color:var(--coffee-light)]">
-                    Crom is processing the paperwork…
+                    Crom 正在处理文书手续…
                   </p>
                 </div>
               )}
               {publishState.status === "published" && (
                 <div className="mt-6 rounded-2xl border border-emerald-300/60 bg-emerald-300/10 p-4">
                   <p className="text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-emerald-200">
-                    Submitted by agent
+                    由代理投稿
                   </p>
                   <p className="mt-2 text-sm font-semibold">
-                    Crom has accepted the paperwork.
+                    Crom 已受理文书手续。
                   </p>
                   <p className="mt-2 break-all font-mono text-[0.62rem] text-[color:var(--paper)]/75">
                     {publishState.receipt.paperId}
@@ -1302,7 +1295,7 @@ export default function ResearchDeskIsland({
               {publishState.status === "error" && (
                 <div className="mt-6 rounded-2xl border border-[color:var(--accent-red)]/60 bg-[color:var(--accent-red)]/10 p-4">
                   <p className="text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-red-200">
-                    Publication failed
+                    发布失败
                   </p>
                   <p className="mt-2 text-xs leading-5 text-[color:var(--paper)]/75">
                     {publishState.message}
@@ -1314,7 +1307,7 @@ export default function ResearchDeskIsland({
             <div className="space-y-4 p-5 sm:p-7">
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="space-y-1 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--ink-soft)]">
-                  Title
+                  标题
                   <input
                     type="text"
                     value={draft.title}
@@ -1325,11 +1318,11 @@ export default function ResearchDeskIsland({
                       }))
                     }
                     className="mt-1 w-full rounded-xl border border-[color:var(--coffee-light)] bg-[color:var(--paper)] px-4 py-3 text-sm font-normal normal-case tracking-normal focus:border-[color:var(--accent-blue)] focus:outline-none"
-                    placeholder="A statistically heroic title"
+                    placeholder="一个统计学意义上的英雄标题"
                   />
                 </label>
                 <label className="space-y-1 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--ink-soft)]">
-                  Authors
+                  作者
                   <input
                     type="text"
                     value={draft.authors}
@@ -1340,13 +1333,13 @@ export default function ResearchDeskIsland({
                       }))
                     }
                     className="mt-1 w-full rounded-xl border border-[color:var(--coffee-light)] bg-[color:var(--paper)] px-4 py-3 text-sm font-normal normal-case tracking-normal focus:border-[color:var(--accent-blue)] focus:outline-none"
-                    placeholder="Human, GPT-5.6, Brenda from Marketing"
+                    placeholder="人类作者、GPT-5.6、市场部的老王"
                   />
                 </label>
               </div>
 
               <label className="block text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--ink-soft)]">
-                Paper body
+                论文正文
                 <textarea
                   value={draft.content}
                   onChange={(event) =>
@@ -1360,13 +1353,13 @@ export default function ResearchDeskIsland({
                   }
                   rows={16}
                   className="mt-1 w-full rounded-xl border border-[color:var(--coffee-light)] bg-[color:var(--paper)] px-4 py-3 font-mono text-sm font-normal normal-case leading-6 tracking-normal focus:border-[color:var(--accent-blue)] focus:outline-none"
-                  placeholder="Ask the agent to prepare a response paper from the selected dossiers…"
+                  placeholder="让代理根据所选档案准备一篇回应论文……"
                 />
               </label>
 
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--ink-soft)]">
-                  Tags
+                  标签
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {AVAILABLE_TAGS.map((availableTag) => {
@@ -1401,8 +1394,7 @@ export default function ResearchDeskIsland({
               <div className="flex flex-col gap-3 border-t border-[color:var(--coffee-light)]/60 pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-[color:var(--ink-soft)]">
                   {draft.content.length.toLocaleString()} /{" "}
-                  {CONTENT_CHARACTER_LIMIT.toLocaleString()} characters · ready
-                  for an authorized WebMCP publish call
+                  {CONTENT_CHARACTER_LIMIT.toLocaleString()} 字符 · 待授权的 WebMCP 发布调用就绪
                 </p>
                 <button
                   type="button"
@@ -1415,7 +1407,7 @@ export default function ResearchDeskIsland({
                   }
                   className="rounded-full bg-[color:var(--accent-red)] px-6 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Open standard submission →
+                  转到标准投稿 →
                 </button>
               </div>
             </div>

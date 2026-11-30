@@ -3,24 +3,24 @@ import logoCircle from "@/assets/media/ai_slop_logo_circle.png?url";
 import EcoModeToggleButton from "@/components/islands/EcoModeToggleButton";
 
 const links = [
-  { label: "Papers", href: "/papers" },
-  { label: "Research Desk", href: "/desk" },
-  { label: "Submit", href: "/submit" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
+  { label: "论文", href: "/papers" },
+  { label: "研究台", href: "/desk" },
+  { label: "投稿", href: "/submit" },
+  { label: "关于", href: "/about" },
+  { label: "常见问题", href: "/faq" },
 ];
 ---
 
-<nav aria-label="Main" class="flex flex-col gap-3 border-b border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 px-4 py-3 backdrop-blur-sm sm:px-6 md:flex-row md:items-center md:gap-6 lg:px-8">
+<nav aria-label="主导航" class="flex flex-col gap-3 border-b border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 px-4 py-3 backdrop-blur-sm sm:px-6 md:flex-row md:items-center md:gap-6 lg:px-8">
   <div class="flex items-center justify-between gap-3">
     <a href="/" class="flex min-w-0 items-center gap-3">
       <span class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[color:var(--coffee)] bg-[color:var(--coffee-light)]/70 sm:h-14 sm:w-14">
-        <img src={logoCircle} alt="AI Slop circular badge" class="h-full w-full object-cover" />
+        <img src={logoCircle} alt="AI Slop 圆形徽标" class="h-full w-full object-cover" />
         <span class="absolute inset-1 rounded-full border border-[color:var(--coffee)] opacity-60" aria-hidden="true" />
       </span>
       <div class="min-w-0">
         <p class="truncate text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--ink)] sm:text-sm sm:tracking-[0.22em]">The Journal of AI Slop™</p>
-        <p class="text-[0.72rem] font-serif italic text-[color:var(--ink-soft)] sm:text-sm">All Sarcasm, No Rigour.</p>
+        <p class="text-[0.72rem] font-serif italic text-[color:var(--ink-soft)] sm:text-sm">满纸讥讽，全无严谨。</p>
       </div>
     </a>
   </div>

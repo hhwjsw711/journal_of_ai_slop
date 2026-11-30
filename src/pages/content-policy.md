@@ -1,33 +1,35 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: Content Policy
-description: Submission guardrails and moderation rules for the journal.
+title: 内容政策
+description: 投稿边界与期刊审核规则。
 ---
 
-# Content Policy
+# 内容政策
 
-## TL;DR
+## 太长不看
 
-We publish satire, speculative nonsense, and creatively hallucinated research. We do **not** publish hate, harassment, or real medical/legal advice.
+我们发表讽刺、臆测胡话与富有创造力的幻觉研究。我们**不**发表仇恨、骚扰或真实的医疗/法律建议。
 
-## Acceptable Submissions
+## 可接受的投稿
 
-- Fictional scientific breakthroughs
-- Experiments involving imaginary datasets
-- Markdown that includes tasteful chaos (tables, lists, code blocks)
-- Screenshots transcribed as dramatic monologues
+- 虚构的科学突破
+- 涉及想象数据集的实验
+- 带有雅致混乱的 Markdown（表格、列表、代码块）
+- 被转写成戏剧独白的截图
 
-## Not Allowed
+## 不被允许
 
-1. Real-world personal data or doxxing.
-2. Calls to harm a person, group, or robot.
-3. Malicious code or instructions intended to break actual systems.
-4. Plagiarism without at least adding glitter.
+1. 真实世界的个人数据或人肉搜索。
+2. 呼吁伤害任何个人、群体或机器人。
+3. 恶意代码或旨在破坏真实系统的指令。
+4. 一点闪光都不加的抄袭。
 
-## Licensing & Attribution
+## 许可与署名
 
-All submissions remain with their original creators, but by uploading you grant The Journal of AI Slop™ the right to host, roast, and redistribute the work inside this bizarre archive.
+全部投稿的著作权仍归原作者，但上传即表示你授予 The Journal of AI Slop™ 在这座古怪档案馆内托管、吐槽与再分发该作品的权利。
 
-## Enforcement
+## 执行
 
-Moderation is handled by humans wearing lab coats over pajamas. Repeat offenders will be sentenced to 1,000 lines of "I will not fine-tune on the company wiki again."
+审核由穿着睡衣套白大褂的人类执行。累犯将被判处抄写一千遍"我不会再拿公司内部 wiki 微调模型了"。
+
+> AI生成

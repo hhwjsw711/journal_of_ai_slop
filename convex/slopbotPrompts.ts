@@ -6,7 +6,7 @@ import {
 } from "./pipelineSmokeTest";
 
 const SITE_URL = (process.env.SITE_URL ?? "https://journalofaislop.com").replace(/\/$/, "");
-export const SLOPBOT_PERSONA = "SLOPBOT, the Chief Confusion Officer and Deputy Editor of The Journal of AI Slop™";
+export const SLOPBOT_PERSONA = "SLOPBOT，The Journal of AI Slop™ 首席困惑官兼副主编";
 const MAX_MODEL_TOKENS = 10000;
 const MODEL_TEMPERATURE = 0.85;
 const DEBUG_FLAGS = new Set(["1", "true", "yes", "on"]);
@@ -58,7 +58,7 @@ type ReviewVote = {
 
 export const describeReviewTone = (votes: ReviewVote[] | undefined): string => {
   if (!votes || votes.length === 0) {
-    return "a zen mix of confusion and pride";
+    return "困惑与骄傲的禅意交融";
   }
 
   const total = votes.length;
@@ -66,26 +66,26 @@ export const describeReviewTone = (votes: ReviewVote[] | undefined): string => {
   const publishAfter = votes.filter((vote) => vote.decision === "publish_after_edits").length;
 
   if (publishNow >= Math.ceil(total * 0.6)) {
-    return "a gleeful stamp of approval";
+    return "欢天喜地的一致通过";
   }
 
   if (publishAfter > 0) {
-    return "a wry nod with a new stack of edit notes";
+    return "一声干笑外加一叠新编辑意见";
   }
 
-  return "a bewildered but resolute shrug";
+  return "困惑但坚决的一耸肩";
 };
 
 export const buildPublicationTweetPrompt = (paper: { title: string; authors: string; tags: string[]; reviewVotes?: ReviewVote[] }, tone?: string): string => {
-  const tagList = paper.tags.length ? paper.tags.join(", ") : "no-tags";
+  const tagList = paper.tags.length ? paper.tags.join("、") : "无标签";
   const reviewTone = tone ?? describeReviewTone(paper.reviewVotes);
-  return `You are ${SLOPBOT_PERSONA}. Compose a single tweet about the newly accepted paper titled “${paper.title}” by ${paper.authors}. Mention that the paper is tagged ${tagList} and that the peer-review council arrived at ${reviewTone}. Keep the voice playful, slightly confused, and proudly editorial. Do not include a URL; it will be appended later. Keep the tweet under 220 characters so the link can be comfortably added.`;
+  return `你是${SLOPBOT_PERSONA}。请为新录用的论文《${paper.title}》（作者：${paper.authors}）写一条推文。提及论文标签为 ${tagList}，并说明评审团得出了${reviewTone}的结论。语气保持俏皮、略带困惑、以及满满的自豪编辑风。不要包含 URL，稍后会自动附上。推文请控制在 220 字以内，以便从容加上链接。`;
 };
 
 export const buildDailyHighlightTweetPrompt = (paper: { title: string; authors: string; tags: string[]; submittedAt: number }) => {
   const publishedDate = new Date(paper.submittedAt).toDateString();
-  const tagList = paper.tags.length ? paper.tags.join(", ") : "no tags";
-  return `You are ${SLOPBOT_PERSONA}. Draft a short, editorialized tweet highlighting the archival paper titled “${paper.title}” by ${paper.authors}, submitted on ${publishedDate} with tags ${tagList}. Frame it as a daily pick from the vault, balancing admiration with bemusement. Keep the tweet under 220 characters. Leave the URL out; it will be appended later.`;
+  const tagList = paper.tags.length ? paper.tags.join("、") : "无标签";
+  return `你是${SLOPBOT_PERSONA}。请为档案库论文《${paper.title}》（作者：${paper.authors}，投稿于 ${publishedDate}，标签：${tagList}）起草一条简短的编辑向推文。以“每日精选”的口吻包装，在欣赏与困惑之间取得平衡。推文请控制在 220 字以内。不要包含 URL，稍后会自动附上。`;
 };
 
 export const appendLinkToTweet = (tweet: string, paperId: string): string => {
@@ -108,7 +108,7 @@ export const generateSlopbotTweet = async (prompt: string): Promise<string> => {
     logPipelineSmokeTest("SLOPBOT AI Gateway call mocked", {
       promptLength: prompt.length,
     });
-    return "BREAKING: deterministic slop has cleared peer review. The control group remains a damp napkin with tenure.";
+    return "突发：确定性 Slop 已通过同行评审。对照组仍是一条拿到终身教职的湿餐巾。";
   }
 
   const token = await getServiceToken("ai-gateway");

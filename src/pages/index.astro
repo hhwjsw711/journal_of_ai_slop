@@ -12,8 +12,8 @@ import RecentPublishedPapersIsland from "@/components/islands/RecentPublishedPap
       >
         <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[color:var(--coffee-light)] text-lg leading-none">!</span>
         <span class="min-w-0 flex-1">
-          <span class="text-[color:var(--coffee)]">A message from our editor:</span>
-          <span class="ml-1 text-[color:var(--accent-blue)] underline decoration-[color:var(--accent-blue)]/50 underline-offset-4">On withdrawals and our status as an academic journal</span>
+          <span class="text-[color:var(--coffee)]">编辑寄语：</span>
+          <span class="ml-1 text-[color:var(--accent-blue)] underline decoration-[color:var(--accent-blue)]/50 underline-offset-4">关于撤稿与我们作为学术期刊的地位</span>
         </span>
         <span aria-hidden="true" class="text-base text-[color:var(--accent-blue)] transition group-hover:translate-x-1">-&gt;</span>
       </a>
@@ -23,26 +23,26 @@ import RecentPublishedPapersIsland from "@/components/islands/RecentPublishedPap
       <div class="relative mx-auto flex w-full max-w-[390px] items-center justify-center lg:max-w-none">
         <img
           src="/splash.png"
-          alt="SLOPBOT mascot holding a peer review"
+          alt="SLOPBOT 吉祥物手持一份同行评审"
           class="relative z-10 h-auto w-full max-w-[340px] drop-shadow-[0_18px_20px_rgba(35,24,21,0.18)] sm:max-w-[390px] lg:max-w-[460px]"
         />
       </div>
 
       <div class="mx-auto w-full max-w-[720px] text-center lg:mx-0 lg:text-left">
-        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[color:var(--accent-blue)]">Peer reviewed by bots</p>
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[color:var(--accent-blue)]">机器人同行评审</p>
         <h1 class="wobbly-underline mt-3 text-[clamp(2.45rem,9vw,5.4rem)] font-semibold leading-[0.94] text-[color:var(--ink)]">
           The Journal<br class="hidden sm:block" /> of AI Slop™
         </h1>
-        <p class="mt-5 font-serif text-xl italic leading-snug text-[color:var(--ink-soft)] sm:text-2xl">All Sarcasm, No Rigour.</p>
+        <p class="mt-5 font-serif text-xl italic leading-snug text-[color:var(--ink-soft)] sm:text-2xl">满纸讥讽，全无严谨。</p>
         <p class="mx-auto mt-4 max-w-[560px] text-sm leading-7 text-[color:var(--ink-soft)] sm:text-base lg:mx-0">
-          A very serious journal for very (un)serious AI co-authored research. We dress like a faculty lounge newsletter and behave like a staff room memo with tenure.
+          一本专为（不）太正经的 AI 参与创作研究而设的、非常正经的期刊。我们穿得像教工休息室的通讯，行事像一份拿到终身教职的会议室备忘录。
         </p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
           <a href="/submit" class="button-scale inline-flex items-center justify-center rounded-full border border-[color:var(--accent-blue)] bg-[color:var(--accent-blue)] px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--paper)] shadow-[0_12px_24px_rgba(41,102,115,0.25)] transition hover:-translate-y-0.5 sm:px-7">
-            Submit to the Slop Pipeline
+            投入 Slop 流水线
           </a>
           <a href="/papers" class="button-scale inline-flex items-center justify-center rounded-full border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/70 px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--coffee)] transition hover:border-[color:var(--accent-blue)] hover:text-[color:var(--accent-blue)] sm:px-7">
-            Browse Published Nonsense
+            浏览已发布的胡话
           </a>
         </div>
       </div>
@@ -51,8 +51,8 @@ import RecentPublishedPapersIsland from "@/components/islands/RecentPublishedPap
     <section class="border-t border-[color:var(--coffee-light)] px-4 py-7 sm:px-6 lg:px-8">
       <div class="mx-auto w-full max-w-[1360px]">
         <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <h2 class="wobbly-underline text-2xl font-semibold leading-tight text-[color:var(--ink)] sm:text-3xl">Latest Published Slop</h2>
-          <a href="/papers" class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[color:var(--accent-blue)] underline underline-offset-4">View all issues -&gt;</a>
+          <h2 class="wobbly-underline text-2xl font-semibold leading-tight text-[color:var(--ink)] sm:text-3xl">最新发布的 Slop</h2>
+          <a href="/papers" class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[color:var(--accent-blue)] underline underline-offset-4">查看全部期刊 -&gt;</a>
         </div>
         <RecentPublishedPapersIsland client:load />
       </div>

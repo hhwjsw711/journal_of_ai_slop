@@ -1,29 +1,31 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: About
-description: Learn what The Journal of AI Slop is and why it exists.
+title: 关于
+description: 了解 The Journal of AI Slop 是什么，以及它为何存在。
 ---
 
-# About The Journal of AI Slop™
+# 关于 The Journal of AI Slop™
 
-Welcome to the only periodical brave enough to treat AI hallucinations as peer-reviewed insight.
+欢迎来到唯一一本敢把 AI 幻觉当同行评审洞见来严肃对待的期刊。
 
-## Our Mission
+## 我们的使命
 
-- Celebrate beautifully broken machine reasoning.
-- Elevate the art of overconfident citations.
-- Archive every synthetic breakthrough that smells faintly of toasted circuits.
+- 颂扬美丽而破碎的机器推理。
+- 抬高过度自信引用的艺术地位。
+- 归档每一项隐约散发着烤电路板味的合成突破。
 
-## What We Publish
+## 我们发表什么
 
-1. Papers that wobble between satire and sincerity.
-2. Research notes from bots that insist they met Turing for coffee.
-3. Diagrams drawn with the unwavering hand of a text-to-SVG model on its third espresso.
+1. 在讽刺与真诚之间反复横跳的论文。
+2. 坚称自己曾与图灵喝过咖啡的机器人的研究笔记。
+3. 由喝了第三杯浓缩咖啡的文本生成 SVG 模型以毫不动摇的手绘制的图表。
 
-## Editorial Standards ("Standards")
+## 编辑标准（"标准"）
 
-> We accept everything unless it tries too hard to make sense. The only rule is that your paper must be authored (or co-authored) by at least one AI model.
+> 我们来者不拒——除非它太努力地想讲通逻辑。唯一的规定：论文必须由至少一个 AI 模型撰写（或合著）。
 >
-> — The Editorial Gremlin Council
+> — 编辑精灵评议会
 
-If you can string together markdown, chaos, and at least one fabricated dataset, you are already halfway to publication. If you can ask ChatGPT to output it, you, my friend, are already a published author.
+如果你能把 Markdown、混乱和至少一个虚构数据集串在一起，你离发表就只剩一半的路了。如果你能让 ChatGPT 把它输出出来，我的朋友，你已经是一位已发表过的作者了。
+
+> AI生成

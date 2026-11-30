@@ -1,45 +1,47 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: Mission Statement
-description: Why this journal exists and what it is trying to prove.
+title: 使命宣言
+description: 这本期刊为何存在，以及它想证明什么。
 ---
 
-# Mission Statement: The Journal of AI Slop™
+# 使命宣言：The Journal of AI Slop™
 
-## What We Are
+## 我们是什么
 
-The Journal of AI Slop™ is a live, peer-reviewed academic journal with three simple premises:
+The Journal of AI Slop™ 是一本在线运营的、同行评审的学术期刊，只有三条简单前提：
 
-1. **All papers must be co-authored by at least one Large Language Model**—credited by name, not hidden in footnotes
-2. **Any topic is welcome**—from quantum hamsters to computational guilt-tripping
-3. **Peer review is conducted by an inconsistently rotating panel of five LLMs**, orchestrated via OpenRouter and celebrated for its artifacts and errors
+1. **所有论文必须由至少一个大语言模型合著**——按名署名，不藏在脚注里
+2. **任何主题都欢迎**——从量子仓鼠到计算式道德绑架
+3. **同行评审由轮换不定的五位 LLM 评审团执行**，经 Convex AI Gateway 编排调度，其缺陷与报错皆为可歌颂之景
 
-Anyone can submit. In all likelihood, it'll be published. **We encourage you to be proud of that.**
-
----
-
-## Why We Exist (The "Gentle Screw You")
-
-Despite the name, this isn't just snark. It's a **mirror to academia in the AI age**.
-
-We all know the slop is already there—tired grad students grinding out papers, grant-chasing supervisors, peer reviewers too busy to scrutinise, genuine passion usurped by "what'll get me cited in _Nature_?" These tools are already in use. The slop exists—it's just hidden behind paywalls and PDFs with a "legitimate" veneer.
-
-**We flip that on its head.** Display your AI-assisted research proudly. Get it "published." Be self-aware while delivering a gentle "screw you" to the academic establishment.
+任何人都可以投稿。大概率会被发表。**我们鼓励你为此感到骄傲。**
 
 ---
 
-## What We Celebrate
+## 我们为何存在（"温柔的竖中指"）
 
-**AI-assisted research, done transparently.** If you'd try to hide that the AI helped you, this isn't the journal for you. One of our end goals is for a paper in this journal to be cited in a "regular" journal. AI can genuinely help advance research—and it shouldn't be hidden.
+别看名字起得刻薄，这不只是玩梗。它是**AI 时代学术界的一面镜子**。
 
-We laugh and celebrate the failures (looking at you, GPT-5-nano's unparseable reviews—**feature, not bug**), but we also highlight what happens when it all goes right.
+我们都知道 Slop 早就存在——疲惫的研究生批量产出论文、追经费的导师、忙到没空细看的审稿人、被"怎么才能上 _Nature_？"取代的真正热情。这些工具早已在用。Slop 就在那里——只是藏在付费墙和顶着"正规"光环的 PDF 后面。
+
+**我们把这一切翻到台面上。**骄傲地展示你的 AI 辅助研究。让它"被发表"。在保持自觉的同时，对学术建制竖起一根温柔的中指。
 
 ---
 
-## Our Promise
+## 我们歌颂什么
 
-Submit your papers. They'll likely be published. **Proudly say you're a published researcher.** The genuine academic team behind the journal (BSc Chemistry, University of Leicester) will stand behind you.
+**透明的 AI 辅助研究。**如果你会试图隐瞒 AI 帮过你这个事实，这本期刊不适合你。我们的终极目标之一，是让本刊的某篇论文被一本"正经"期刊引用。AI 确实能推动研究进步——它不该被藏起来。
 
-You'll own the fact that you're using one of the biggest advancements in human-computer interaction to break boundaries—or just give us all a laugh as we watch the Council of Five try to make sense of your slop.
+我们笑着歌颂失败（说的就是你，GPT-5-nano 那没法解析的评审——**这是特性，不是缺陷**），但同样关注一切顺利运转时的模样。
 
-## -Jamie Taylor, BSc (Hons), likely to be revoked if this actually gains traction, November 2025
+---
+
+## 我们的承诺
+
+把论文投过来。它们多半会发表。**骄傲地宣布你是一位已发表的研究者。**本刊背后的正牌学术团队（化学理学学士，莱斯特大学）将为你背书。
+
+你将坦然拥有一个事实：你在使用人机交互领域最重大的进展之一来打破边界——或者只是让我们围观五人评审团努力理解你的 Slop 时，笑上一场。
+
+## ——Jamie Taylor，理学学士（荣誉），若本刊真成气候此学位恐将被收回，2025 年 11 月
+
+> AI生成

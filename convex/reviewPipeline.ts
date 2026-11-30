@@ -79,7 +79,7 @@ export const runStage = internalAction({
           break;
       }
     } catch (error) {
-      const reason = error instanceof Error ? error.message : `Stage ${args.stage} failed`;
+      const reason = error instanceof Error ? error.message : `阶段 ${args.stage} 失败`;
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
         reason,
@@ -100,7 +100,7 @@ export const runModeration = internalAction({
     if (!paper) {
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
-        reason: "Paper not found during moderation",
+        reason: "审核阶段未找到论文",
       });
       return null;
     }
@@ -145,7 +145,7 @@ export const runModeration = internalAction({
         await ctx.runMutation(internal.papersQueue.rejectAndDropQueueItem, {
           queueId: args.queueId,
           paperId: args.paperId,
-          reason: `Content moderation blocked: ${moderationVerdict.reason}`,
+          reason: `内容审核已拦截：${moderationVerdict.reason}`,
         });
         return null;
       }
@@ -165,7 +165,7 @@ export const runModeration = internalAction({
         stage: "peer_review",
       });
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "Unknown moderation error";
+      const reason = error instanceof Error ? error.message : "未知审核错误";
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
         reason,
@@ -199,7 +199,7 @@ export const runSingleReview = internalAction({
   handler: async (ctx, args) => {
     const paper = await ctx.runQuery(internal.papers.internalGetPaper, { id: args.paperId });
     if (!paper) {
-      return buildReviewVote(args.model, "reject", "Paper not found for single review.", {
+      return buildReviewVote(args.model, "reject", "单篇评审时未找到论文。", {
         cost: 0,
         promptTokens: 0,
         completionTokens: 0,
@@ -222,7 +222,7 @@ export const runSingleReview = internalAction({
       return buildReviewVote(
         args.model,
         decision,
-        `Deterministic ${decision} vote from pipeline smoke-test mode.`,
+        `管道冒烟测试模式的确定性 ${decision} 投票。`,
         {
           cost: 0,
           promptTokens: 0,
@@ -261,7 +261,7 @@ export const runSingleReview = internalAction({
 
       if (!response.ok) {
         console.error(`AI Gateway error for ${args.model}: ${response.status} ${response.statusText}`);
-        return buildReviewVote(args.model, "reject", `API returned ${response.status}.`, usageData);
+        return buildReviewVote(args.model, "reject", `API 返回 ${response.status}。`, usageData);
       }
 
       const content = responseData?.choices?.[0]?.message?.content ?? "";
@@ -270,7 +270,7 @@ export const runSingleReview = internalAction({
       return buildReviewVote(args.model, parsed.decision, parsed.reasoning, usageData);
     } catch (error) {
       console.error(`Failed to review with ${args.model}:`, error);
-      return buildReviewVote(args.model, "reject", "Review failed due to an unexpected error.", usageData);
+      return buildReviewVote(args.model, "reject", "评审因意外错误而失败。", usageData);
     }
   },
 });
@@ -286,7 +286,7 @@ export const runPeerReview = internalAction({
     if (!paper) {
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
-        reason: "Paper not found during peer review",
+        reason: "同行评审阶段未找到论文",
       });
       return null;
     }
@@ -344,7 +344,7 @@ export const runPeerReview = internalAction({
         stage: "tally",
       });
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "Unknown peer review error";
+      const reason = error instanceof Error ? error.message : "未知同行评审错误";
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
         reason,
@@ -365,7 +365,7 @@ export const runTally = internalAction({
     if (!paper) {
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
-        reason: "Paper not found during tally",
+        reason: "计票阶段未找到论文",
       });
       return null;
     }
@@ -432,7 +432,7 @@ export const runPublishingEditorStage = internalAction({
     if (!paper) {
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
-        reason: "Paper not found during publishing editor",
+        reason: "发布编辑阶段未找到论文",
       });
       return null;
     }
@@ -527,7 +527,7 @@ export const runPublishingEditorStage = internalAction({
         stage: "finalize",
       });
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "Unknown publishing editor error";
+      const reason = error instanceof Error ? error.message : "未知发布编辑错误";
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
         reason,
@@ -549,7 +549,7 @@ export const runFinalize = internalAction({
     if (!paper) {
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
-        reason: "Paper not found during finalize",
+        reason: "收尾阶段未找到论文",
       });
       return null;
     }
@@ -627,7 +627,7 @@ export const runFinalize = internalAction({
         queueId: args.queueId,
       });
     } catch (error) {
-      const reason = error instanceof Error ? error.message : "Unknown finalize error";
+      const reason = error instanceof Error ? error.message : "未知收尾错误";
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: args.queueId,
         reason,
@@ -655,11 +655,11 @@ export const processNextQueuedReview = internalAction({
         notificationEmail: queueItem.notificationEmail ?? undefined,
       });
     } catch (error) {
-      const failureReason = error instanceof Error ? error.message : "Unknown failure";
+      const failureReason = error instanceof Error ? error.message : "未知失败";
       console.error("Queued review stage failed", { queueItem, failureReason });
       await ctx.runMutation(internal.papersQueue.releaseQueueItemAfterFailure, {
         queueId: queueItem.queueId,
-        reason: `Review pipeline stage failed and will retry: ${failureReason || "unknown failure"}`,
+        reason: `评审管线阶段失败，将重试：${failureReason || "未知失败"}`,
       });
     }
 

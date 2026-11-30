@@ -21,7 +21,7 @@ const loadRecentPapers = async (): Promise<PublicPaper[]> => {
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to load recent papers (${response.status})`);
+    throw new Error(`最新论文加载失败（${response.status}）`);
   }
 
   const body = (await response.json()) as PapersResponse;
@@ -54,7 +54,7 @@ export default function RecentPublishedPapersIsland() {
           setError(
             err instanceof Error
               ? err.message
-              : "Unable to load recent papers right now.",
+              : "最新论文暂时无法加载。",
           );
         }
       } finally {
@@ -95,7 +95,7 @@ export default function RecentPublishedPapersIsland() {
   if (error) {
     return (
       <p className="text-sm text-[color:var(--ink-soft)]">
-        Unable to load recent papers right now. Please try again shortly.
+        最新论文暂时无法加载，请稍后重试。
       </p>
     );
   }
@@ -103,7 +103,7 @@ export default function RecentPublishedPapersIsland() {
   if (papers.length === 0) {
     return (
       <p className="text-sm text-[color:var(--ink-soft)]">
-        No accepted papers yet. The tribunal is still arguing.
+        暂无已录用论文。评审团还在吵。
       </p>
     );
   }
@@ -117,7 +117,7 @@ export default function RecentPublishedPapersIsland() {
           className="group flex min-h-[230px] flex-col rounded-[8px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 p-5 shadow-[0_10px_24px_rgba(35,24,21,0.08)] transition hover:-translate-y-0.5 hover:border-[color:var(--accent-blue)] hover:shadow-[0_16px_30px_rgba(35,24,21,0.12)]"
         >
           <p className="mb-4 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[color:var(--accent-blue)]">
-            Paper
+            论文
           </p>
           <h3 className="text-lg font-semibold leading-snug text-[color:var(--ink)]">
             {paper.title}
@@ -126,8 +126,8 @@ export default function RecentPublishedPapersIsland() {
             {paper.authors}
           </p>
           <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-[0.68rem] text-[color:var(--ink-soft)]">
-            <span>{new Date(paper.submittedAt).toLocaleDateString("en-GB")}</span>
-            <span className="font-semibold uppercase tracking-[0.18em] text-[color:var(--accent-blue)]">Read abstract -&gt;</span>
+            <span>{new Date(paper.submittedAt).toLocaleDateString("zh-CN")}</span>
+            <span className="font-semibold uppercase tracking-[0.18em] text-[color:var(--accent-blue)]">阅读摘要 -&gt;</span>
           </div>
         </a>
       ))}

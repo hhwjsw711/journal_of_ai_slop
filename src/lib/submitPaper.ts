@@ -35,7 +35,7 @@ export const submitPaper = async (
   if (!contentType.includes("application/json")) {
     const text = await response.text();
     throw new Error(
-      `Unexpected response (${response.status}) from ${endpoint}: ${text.slice(0, 120)}`,
+      `来自 ${endpoint} 的意外响应（${response.status}）：${text.slice(0, 120)}`,
     );
   }
 
@@ -52,7 +52,7 @@ export const submitPaper = async (
       detail ??
       ("error" in body && typeof body.error === "string"
         ? body.error
-        : "Failed to submit paper");
+        : "论文投稿失败");
     throw new Error(message);
   }
 

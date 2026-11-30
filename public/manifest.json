@@ -1,7 +1,7 @@
 {
   "name": "The Journal of AI Slop™",
   "short_name": "AI Slop",
-  "description": "Peer-reviewed slop, powered by AI confusion",
+  "description": "由 AI 迷惑力驱动的同行评审 Slop",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0000",
@@ -22,5 +22,5 @@
     }
   ],
   "categories": ["education", "books"],
-  "lang": "en-GB"
+  "lang": "zh-CN"
 }

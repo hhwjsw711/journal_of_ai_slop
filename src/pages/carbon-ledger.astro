@@ -19,98 +19,98 @@ const snapshot = ledger?.snapshot ?? null;
 const offsets = ledger?.offsets ?? [];
 
 const formatDate = (value: number) =>
-  new Date(value).toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
+  new Date(value).toLocaleDateString("zh-CN", {
     year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 
 const formatDateTime = (value: number) =>
-  new Date(value).toLocaleString("en-GB", {
-    day: "2-digit",
-    month: "short",
+  new Date(value).toLocaleString("zh-CN", {
     year: "numeric",
+    month: "long",
+    day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });
 
 const formatOffsetType = (value: string) => {
-  if (value === "carbon_removal") return "Carbon removal";
-  if (value === "renewable_energy") return "Renewable energy";
-  return "Other";
+  if (value === "carbon_removal") return "碳移除";
+  if (value === "renewable_energy") return "可再生能源";
+  return "其他";
 };
 ---
 
 <BaseLayout
-  title="Carbon Ledger | The Journal of AI Slop™"
-  description="Public carbon accounting and offset receipts for The Journal of AI Slop."
+  title="碳账本 | The Journal of AI Slop™"
+  description="The Journal of AI Slop 的公开碳核算与抵消凭证。"
 >
   <main class="min-h-screen px-3 py-10 text-[color:var(--ink)] sm:px-4">
     <div class="mx-auto w-full max-w-[1040px] space-y-6">
       <header class="rounded-[28px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 text-center shadow-[0_20px_40px_rgba(35,24,21,0.12)] sm:rounded-[32px] sm:p-7 sm:text-left">
-        <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)] sm:text-xs sm:tracking-[0.5em]">Public Receipts</p>
-        <h1 class="wobbly-underline mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold text-[color:var(--ink)]">Carbon Ledger</h1>
+        <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)] sm:text-xs sm:tracking-[0.5em]">公开凭证</p>
+        <h1 class="wobbly-underline mt-2 text-[clamp(2rem,5vw,3rem)] font-semibold text-[color:var(--ink)]">碳账本</h1>
         <p class="mt-3 max-w-3xl text-sm leading-relaxed text-[color:var(--ink-soft)]">
-          The journal totals review tokens, converts them through the Eco Mode impact constants, and records offset purchases against the resulting pledge.
+          本刊累计评审 Token，按生态模式的影响常数折算，并据以登记针对相应承诺的抵消购买记录。
         </p>
       </header>
 
       {ledgerLoadFailed ? (
         <section class="rounded-[28px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/95 p-6 text-center text-sm text-[color:var(--accent-red)] shadow-[0_15px_35px_rgba(35,24,21,0.12)]">
-          The carbon ledger is unavailable right now. Please try again shortly.
+          碳账本暂时不可用，请稍后重试。
         </section>
       ) : !snapshot ? (
         <section class="rounded-[28px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/95 p-6 text-center text-sm text-[color:var(--ink-soft)] shadow-[0_15px_35px_rgba(35,24,21,0.12)]">
-          Ledger calculation pending.
+          账本计算中。
         </section>
       ) : (
         <>
           <section class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="rounded-[24px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 shadow-[0_15px_35px_rgba(35,24,21,0.12)]">
-              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">Reviewed Papers</p>
+              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">已评审论文</p>
               <p class="mt-2 text-3xl font-semibold text-[color:var(--ink)]">{formatTokens(snapshot.paperCount)}</p>
-              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">Last calculated {formatDateTime(snapshot.calculatedAt)}</p>
+              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">上次计算于 {formatDateTime(snapshot.calculatedAt)}</p>
             </div>
             <div class="rounded-[24px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 shadow-[0_15px_35px_rgba(35,24,21,0.12)]">
-              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">Review Tokens</p>
+              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">评审 Token</p>
               <p class="mt-2 text-3xl font-semibold text-[color:var(--ink)]">{formatTokens(snapshot.totalTokens)}</p>
-              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">Accepted and rejected, excluding blocked submissions</p>
+              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">含录用与拒稿，不含被拦截投稿</p>
             </div>
             <div class="rounded-[24px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 shadow-[0_15px_35px_rgba(35,24,21,0.12)]">
-              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">Estimated Energy</p>
+              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">预计能耗</p>
               <p class="mt-2 text-3xl font-semibold text-[color:var(--ink)]">{formatEnergyKWh(snapshot.totalEnergyKWh)}</p>
-              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">{snapshot.energyPerTokenWh} Wh per token</p>
+              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">每 Token {snapshot.energyPerTokenWh} 瓦时</p>
             </div>
             <div class="rounded-[24px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 shadow-[0_15px_35px_rgba(35,24,21,0.12)]">
-              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">Estimated Carbon</p>
+              <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)]">预计碳排</p>
               <p class="mt-2 text-3xl font-semibold text-[color:var(--ink)]">{formatCo2Kg(snapshot.totalCo2kg)}</p>
-              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">{snapshot.co2PerWh} g CO2 per Wh</p>
+              <p class="mt-1 text-xs text-[color:var(--ink-soft)]">每瓦时 {snapshot.co2PerWh} 克 CO₂</p>
             </div>
           </section>
 
           <section class="rounded-[26px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 shadow-[0_15px_35px_rgba(35,24,21,0.12)] sm:rounded-[32px] sm:p-6">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)] sm:text-xs sm:tracking-[0.45em]">Pledge Balance</p>
-                <h2 class="mt-1 text-2xl font-semibold text-[color:var(--ink)]">Offsets Due</h2>
+                <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)] sm:text-xs sm:tracking-[0.45em]">承诺余额</p>
+                <h2 class="mt-1 text-2xl font-semibold text-[color:var(--ink)]">应抵消额</h2>
               </div>
-              <p class="text-sm text-[color:var(--ink-soft)]">Posted offsets: {formatGbp(ledger?.totalOffsetGbp ?? 0)}</p>
+              <p class="text-sm text-[color:var(--ink-soft)]">已登记抵消：{formatGbp(ledger?.totalOffsetGbp ?? 0)}</p>
             </div>
             <div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
               <div class="rounded-[18px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 p-4">
                 <p class="text-xs uppercase tracking-[0.25em] text-[color:var(--ink-soft)]">Stripe Climate</p>
                 <p class="mt-2 text-xl font-semibold">{formatGbp(snapshot.stripeClimateDueGbp)}</p>
-                <p class="mt-1 text-xs text-[color:var(--ink-soft)]">Remaining {formatGbp(ledger?.remainingStripeClimateGbp ?? 0)}</p>
+                <p class="mt-1 text-xs text-[color:var(--ink-soft)]">剩余 {formatGbp(ledger?.remainingStripeClimateGbp ?? 0)}</p>
               </div>
               <div class="rounded-[18px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 p-4">
                 <p class="text-xs uppercase tracking-[0.25em] text-[color:var(--ink-soft)]">Solar Aid</p>
                 <p class="mt-2 text-xl font-semibold">{formatGbp(snapshot.solarAidDueGbp)}</p>
-                <p class="mt-1 text-xs text-[color:var(--ink-soft)]">Remaining {formatGbp(ledger?.remainingSolarAidGbp ?? 0)}</p>
+                <p class="mt-1 text-xs text-[color:var(--ink-soft)]">剩余 {formatGbp(ledger?.remainingSolarAidGbp ?? 0)}</p>
               </div>
               <div class="rounded-[18px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 p-4">
-                <p class="text-xs uppercase tracking-[0.25em] text-[color:var(--ink-soft)]">Total Remaining</p>
+                <p class="text-xs uppercase tracking-[0.25em] text-[color:var(--ink-soft)]">剩余合计</p>
                 <p class="mt-2 text-xl font-semibold">{formatGbp(ledger?.remainingTotalGbp ?? 0)}</p>
-                <p class="mt-1 text-xs text-[color:var(--ink-soft)]">Against posted receipts</p>
+                <p class="mt-1 text-xs text-[color:var(--ink-soft)]">对照已登记凭证</p>
               </div>
             </div>
           </section>
@@ -120,30 +120,30 @@ const formatOffsetType = (value: string) => {
       <section class="rounded-[26px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/90 p-5 shadow-[0_15px_35px_rgba(35,24,21,0.12)] sm:rounded-[32px] sm:p-6">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)] sm:text-xs sm:tracking-[0.45em]">Offset Receipts</p>
-            <h2 class="mt-1 text-2xl font-semibold text-[color:var(--ink)]">Posted Purchases</h2>
+            <p class="text-[0.65rem] uppercase tracking-[0.3em] text-[color:var(--ink-soft)] sm:text-xs sm:tracking-[0.45em]">抵消凭证</p>
+            <h2 class="mt-1 text-2xl font-semibold text-[color:var(--ink)]">已登记购买</h2>
           </div>
           {ledger && (
             <p class="text-sm text-[color:var(--ink-soft)]">
-              Claimed: {formatCo2Kg(ledger.totalCo2KgClaimed)} / {formatEnergyKWh(ledger.totalEnergyKWhClaimed)}
+              已申报：{formatCo2Kg(ledger.totalCo2KgClaimed)} / {formatEnergyKWh(ledger.totalEnergyKWhClaimed)}
             </p>
           )}
         </div>
 
         {offsets.length === 0 ? (
           <p class="mt-5 rounded-[18px] border border-[color:var(--coffee-light)] bg-[color:var(--paper)]/80 p-4 text-sm text-[color:var(--ink-soft)]">
-            No offset receipts posted yet.
+            尚未登记任何抵消凭证。
           </p>
         ) : (
           <div class="mt-5 overflow-x-auto">
             <table class="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead class="text-[0.65rem] uppercase tracking-[0.25em] text-[color:var(--ink-soft)]">
                 <tr class="border-b border-[color:var(--coffee-light)]">
-                  <th class="py-3 pr-4 font-semibold">Date</th>
-                  <th class="py-3 pr-4 font-semibold">Organization</th>
-                  <th class="py-3 pr-4 font-semibold">Type</th>
-                  <th class="py-3 pr-4 font-semibold">Amount</th>
-                  <th class="py-3 pr-4 font-semibold">Receipt</th>
+                  <th class="py-3 pr-4 font-semibold">日期</th>
+                  <th class="py-3 pr-4 font-semibold">机构</th>
+                  <th class="py-3 pr-4 font-semibold">类型</th>
+                  <th class="py-3 pr-4 font-semibold">金额</th>
+                  <th class="py-3 pr-4 font-semibold">凭证</th>
                 </tr>
               </thead>
               <tbody>
@@ -156,10 +156,10 @@ const formatOffsetType = (value: string) => {
                     <td class="py-3 pr-4">
                       {offset.receiptUrl ? (
                         <a href={offset.receiptUrl} class="text-[color:var(--accent-blue)] underline">
-                          {offset.receiptLabel ?? "Receipt"}
+                          {offset.receiptLabel ?? "凭证"}
                         </a>
                       ) : (
-                        <span>{offset.receiptLabel ?? "Logged manually"}</span>
+                        <span>{offset.receiptLabel ?? "手动登记"}</span>
                       )}
                     </td>
                   </tr>
