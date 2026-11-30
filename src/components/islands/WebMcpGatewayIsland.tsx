@@ -12,9 +12,9 @@ export default function WebMcpGatewayIsland() {
     const tools: WebMcpTool[] = [
       {
         name: "get_journal_page_context",
-        title: "Inspect this Journal page",
+        title: "检视当前期刊页面",
         description:
-          "Read the current Journal of AI Slop page title, route, and any visible paper identifier. This does not change the page.",
+          "读取当前 The Journal of AI Slop 页面的标题、路由与可见论文编号。此操作不会改动页面。",
         inputSchema: emptyObjectSchema,
         annotations: { readOnlyHint: true },
         execute: async () => {
@@ -29,9 +29,9 @@ export default function WebMcpGatewayIsland() {
       },
       {
         name: "open_croms_research_desk",
-        title: "Open Crom's Research Desk",
+        title: "打开 Crom 研究台",
         description:
-          "Navigate to the shared Journal research desk where papers can be searched, compared, and used to prepare a visible submission draft.",
+          "导航到共享的期刊研究台，可检索、比对论文并准备可见的投稿草稿。",
         inputSchema: emptyObjectSchema,
         annotations: { readOnlyHint: false },
         execute: async () => {
@@ -50,7 +50,7 @@ export default function WebMcpGatewayIsland() {
         unregister = registration.unregister;
       })
       .catch((error) => {
-        console.warn("Unable to register Journal gateway tools", error);
+        console.warn("无法注册期刊网关工具", error);
       });
 
     return () => unregister();

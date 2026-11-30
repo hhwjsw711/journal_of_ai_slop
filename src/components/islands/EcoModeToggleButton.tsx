@@ -27,7 +27,7 @@ export default function EcoModeToggleButton() {
           }`}
         />
       </span>
-      <span>{ecoMode ? "Eco on" : "Eco off"}</span>
+      <span>{ecoMode ? "生态开" : "生态关"}</span>
     </button>
   );
 }

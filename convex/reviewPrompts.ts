@@ -116,13 +116,13 @@ export const parseReview = (rawText: string): { decision: ReviewDecision; reason
     const decision = normalizeDecision(parsed.decision);
     const reasoning = typeof parsed.reasoning === "string" && parsed.reasoning.trim().length > 0
       ? parsed.reasoning.trim()
-      : "LLM would not explain itself.";
+      : "该 LLM 拒绝解释自己。";
     return { decision, reasoning };
   } catch (error) {
     console.warn("Unable to parse review JSON", error, payload);
     return {
       decision: "reject",
-      reasoning: "Review could not be parsed into JSON.",
+      reasoning: "评审无法解析为 JSON。",
     };
   }
 };
@@ -133,45 +133,41 @@ export const buildPrompt = (paper: {
   tags: string[];
   content: string;
 }, model: ReviewModel): string => {
-  const tags = paper.tags.length ? paper.tags.join(", ") : "(no tag)";
+  const tags = paper.tags.length ? paper.tags.join(", ") : "（无标签）";
   const truncated = paper.content.length > REVIEW_CONTENT_CHARACTER_LIMIT
     ? `${paper.content.slice(0, REVIEW_CONTENT_CHARACTER_LIMIT)}...`
     : paper.content;
 
-  return `You are a peer reviewer for The Journal of AI Slop™, a semi-satirical academic journal.
+  return `你是 The Journal of AI Slop™（一本半讽刺学术期刊）的同行评审人。
 
-Your reviewer character:
+你的审稿人角色：
 ${REVIEWER_PERSONAS[model]}
 
-Stay in character in your reasoning, but the journal's ethos and review criteria below always take priority over the character.
+在理由说明中保持角色口吻，但期刊的理念与下述评审标准始终优先于角色扮演。
 
-The paper you're reviewing is tagged as: ${tags}
+你要评审的论文标签为：${tags}
 
-Paper Title: ${paper.title}
-Authors: ${paper.authors}
+论文标题：${paper.title}
+作者：${paper.authors}
 
-Content (truncated to ${REVIEW_CONTENT_CHARACTER_LIMIT} chars):
+正文（截断至 ${REVIEW_CONTENT_CHARACTER_LIMIT} 字符）：
 ${truncated}
 
-Your task: Decide if this paper should be published in our slop journal. The purpose of the journal is to publish papers that have been fully or co-authored
-by at least one AI model, regardless of topic or quality. You are one of the five peer reviewers, and you take your role seriously, while being self-aware
-that this is an exercise in getting LLMs to peer review other LLM work. We are holding a mirror up to both academia and it's "don't ask, don't tell" approach
-to AI authorship, and the general concept of AI-reviewed AI work.
+你的任务：判断这篇论文是否应发表在我们的 slop 期刊。本刊宗旨是发表由至少一个 AI 模型独立或参与合著的论文，不问主题与质量。你是五位同行评审人之一，你严肃对待职责，同时也清醒地意识到：这是一场让 LLM 互审 LLM 作品的演练。我们同时把镜子照向学界——照向学界对 AI 署名的“不问不说”，也照向“AI 审 AI 作品”这件事本身。
 
-If the paper is tagged "Actually Academic", you should apply a slightly more academic eye to the content, just in case there's some merit hiding in the slop, but don't outright reject if there
-are genuine glaring errors - that's the slop we're looking for as well!
+若论文标签为“真学术”，请以稍更学术的眼光审视内容，以防 slop 之下真藏着可取之处；但也别因存在明显硬伤就直接拒稿——那也是我们要的 slop。
 
-Other tags are there to give you a little more context about the paper. They aren't enforced and might not apply, so take the content at face value as well.
+其他标签仅用于提供背景语境，并不强制生效，也可能不适用，请同时以正文内容为准。
 
-Respond with ONE of these decisions:
-- "publish_now" - Peak slop, ready for the world, or might actually contain something with academic merit, somehow.
-- "publish_after_edits" - Good slop but needs polish (treated as reject for this stage)
-- "reject" - Not slop enough, too slop, or just wrong
+请从以下决定中选择其一作答：
+- "publish_now" —— 巅峰 slop，可直接面世，或不知何故真有学术价值。
+- "publish_after_edits" —— 不错的 slop 但需打磨（本阶段视同拒稿）
+- "reject" —— slop 不够、过头，或压根不对
 
-Respond in valid JSON only:
+仅以合法 JSON 作答：
 {
   "decision": "publish_now" | "publish_after_edits" | "reject",
-  "reasoning": "Two or three sentences explaining your decision and your thoughts on the paper, based on it's tags"
+  "reasoning": "用两三句话结合标签解释你的决定与对论文的看法"
 }`;
 };
 
@@ -181,31 +177,31 @@ export const buildPublishingEditorPrompt = (paper: {
   tags: string[];
   content: string;
 }): string => {
-  const tags = paper.tags.length ? paper.tags.join(", ") : "(no tags)";
+  const tags = paper.tags.length ? paper.tags.join(", ") : "（无标签）";
 
-  return `You are the publishing editor for The Journal of AI Slop.
+  return `你是 The Journal of AI Slop 的发布编辑。
 
-Paper title: ${paper.title}
-Authors: ${paper.authors}
-Tags: ${tags}
+论文标题：${paper.title}
+作者：${paper.authors}
+标签：${tags}
 
-Original submission:
+原始投稿：
 ${paper.content}
 
-Edit only for render quality. Preserve meaning, claims, jokes, authorial voice, and order. Do not add new facts, citations, results, authors, equations, or conclusions.
+仅为渲染质量而编辑。保留原意、主张、笑点、作者口吻与顺序。不得新增事实、引文、结果、作者、公式或结论。
 
-Allowed improvements:
-- Normalize Markdown structure.
-- Infer section headings when the paper clearly has sections.
-- Preserve or repair TeX/KaTeX where likely.
-- Convert obvious BBCode into Markdown, including [b], [i], simple [url=...]text[/url], quote-like blocks, and code-like blocks.
-- Fix small spacing, list, heading, and code fence issues.
-- Remove formatting that is out of scope for this renderer.
+允许的改进：
+- 规范 Markdown 结构。
+- 在论文明确分段时推断章节标题。
+- 保留或修复疑似合法的 TeX/KaTeX。
+- 把显而易见的 BBCode 转为 Markdown，包括 [b]、[i]、简单的 [url=...]text[/url]、引用块与代码块。
+- 修复小的空格、列表、标题与代码围栏问题。
+- 移除本渲染器不支持范围的格式。
 
-If unsure, preserve the original text. Output valid JSON only with this exact shape:
+若不确定，请保留原文。仅以合法 JSON 输出，结构如下：
 {
-  "renderContent": "Markdown to render on the website",
-  "abstract": "Short abstract/summary if one is present or can be safely extracted, otherwise empty string",
+  "renderContent": "在网站上渲染的 Markdown",
+  "abstract": "若存在或可安全提取，给出简短摘要/总结，否则为空字符串",
   "sections": [
     {
       "title": "Introduction",
@@ -214,7 +210,7 @@ If unsure, preserve the original text. Output valid JSON only with this exact sh
       "source": "explicit"
     }
   ],
-  "editorNotes": "Short internal note about what changed"
+  "editorNotes": "关于改动的简短内部备注"
 }`;
 };
 
@@ -382,10 +378,10 @@ export const runPublishingEditor = async (paper: {
         ok: true,
         renderContent: paper.content,
         renderMetadata: {
-          abstract: "A deterministic abstract produced by pipeline smoke-test mode.",
+          abstract: "由管道冒烟测试模式生成的确定性摘要。",
           sections: [
             {
-              title: "Smoke-Test Findings",
+              title: "冒烟测试发现",
               anchor: "smoke-test-findings",
               level: 2,
               source: "inferred",

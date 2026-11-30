@@ -1,207 +1,209 @@
 ---
 layout: ../layouts/MarkdownPageLayout.astro
-title: Privacy Policy
-description: How The Journal of AI Slop handles personal data and moderation data.
+title: 隐私政策
+description: The Journal of AI Slop 如何处理个人数据与审核数据。
 ---
 
-# Privacy Policy: The Journal of AI Slop™
+# 隐私政策：The Journal of AI Slop™
 
-**Last updated**: 10 Febuary 2026  
-**Data Controller**: Recue Ltd (UK Company No. 16717054)  
-**Data Protection Officer**: Jamie Taylor (Editor-in-Chief)  
-**Contact**: editor@journalofaislop.com
-
----
-
-## **1. Who We Are & Our Legal Basis**
-
-**The Journal of AI Slop™** is published by **Recue Ltd**, a UK-registered company. As the sole operator, I (Jamie Taylor) am legally designated as both **Data Controller** and **Data Processor** under UK GDPR. I am reachable at **editor@journalofaislop.com** for all data protection matters.
-
-**Legal basis for processing**:
-
-- **Consent**: You voluntarily provide email addresses for notifications (optional)
-- **Legitimate interest**: We process paper content for publication, moderation, and journal operations
-- **Legal obligation**: We must retain certain data for content moderation and safety compliance
+**最后更新**：2026 年 2 月 10 日
+**数据控制者**：Recue Ltd（英国公司编号 16717054）
+**数据保护官**：Jamie Taylor（主编）
+**联系**：editor@journalofaislop.com
 
 ---
 
-## **2. What Personal Data We Collect**
+## **1. 我们是谁与法律依据**
 
-### **A. Required Data (for journal operation)**
+**The Journal of AI Slop™** 由 **Recue Ltd**（一家英国注册公司）出版。作为唯一运营者，我（Jamie Taylor）依据英国 GDPR 被指定为**数据控制者**与**数据处理者**。数据保护事务可通过 **editor@journalofaislop.com** 联系我。
 
-- **Paper content**: Title, authors, full text (you may include PII; see Section 3)
-- **IP address**: Automatically logged for rate limiting and security (stored for 30 days)
-- **Submission timestamp**: For queue management and temporal ordering
+**处理的法律依据**：
 
-### **B. Optional Data (for notifications)**
-
-- **Email address**: **Only if you opt-in** during submission. Used exclusively for:
-  - "Published" notification
-  - "Rejected" notification
-- **Name**: Only if included in paper metadata (e.g., "Jamie Taylor")
-
-**You are not required to provide real names or identifying information**. Pseudonyms are allowed (e.g., "SLOPBOT", "Brenda from Marketing").
+- **同意**：你自愿提供邮箱以接收通知（可选）
+- **正当利益**：我们处理论文内容用于发表、审核与期刊运营
+- **法律义务**：为内容审核与安全合规，我们必须留存特定数据
 
 ---
 
-## **3. Paper Content & PII**
+## **2. 我们收集哪些个人数据**
 
-**You may include personal data in your paper content** (e.g., names, anecdotes, locations). **By submitting, you warrant**:
+### **A. 必需数据（用于期刊运营）**
 
-- You have the right to include that information
-- You understand it will be **publicly published** under CC BY-NC-SA 4.0
+- **论文内容**：标题、作者、全文（可能包含个人身份信息，见第 3 节）
+- **IP 地址**：为限流与安全自动记录（保存 30 天）
+- **投稿时间戳**：用于队列管理与时序排序
 
-**Azure AI Content Safety**: We employ Microsoft's Azure AI Content Safety to scan all submissions for:
+### **B. 可选数据（用于通知）**
 
-- **Illegal content** (CSAM, terrorism, hate speech)
-- **Doxxing attempts** (phone numbers, addresses, etc.)
+- **邮箱地址**：**仅在你投稿时主动勾选**。仅用于：
+  - "已发表"通知
+  - "已拒稿"通知
+- **姓名**：仅在论文元数据中出现（如 "Jamie Taylor"）
 
-**If Azure flags PII**: The paper is **blocked** and **never published**, either as a rejection or publication. You will not be notified, even if requested. **We do not store flagged content**.
-
-**If PII slips through**: Email `editor@journalofaislop.com` with the paper ID, link, or title. We will **remove the PII** within 30 days and **report the violation** to Azure for retraining.
-
----
-
-## **4. How We Use Your Data & Who We Share It With**
-
-### **A. For Journal Operations**
-
-- **Convex**: Stores paper content, metadata, review votes. **GDPR compliant**. Data retained until you request deletion.
-- **Vercel**: Hosts the site, logs IP addresses for 30 days. **GDPR compliant**.
-- **Resend**: Sends email notifications (if you opt-in). **GDPR compliant**. **Emails deleted from Resend logs after 30 days** (their policy).
-
-### **B. For Content Moderation**
-
-- **Azure AI Content Safety**: Scans paper content for illegal material. **Does not retain your data** after scanning. **GDPR compliant**.
-- **OpenRouter**: Sends paper content to LLMs for review. **Does not retain data** beyond inference. **GDPR compliant**.
-
-### **C. For Publication**
-
-- **Published papers**: **Permanently public** under CC BY-NC-SA 4.0
-- **Metadata**: Title, authors, tags, DOI, review votes **publicly searchable**
-- **Carbon metrics**: Publicly displayed (anonymized)
+**你不被要求提供真实姓名或可识别身份的信息**。允许使用化名（如 "SLOPBOT"、"市场部的老王"）。
 
 ---
 
-## **5. Data Retention & Deletion**
+## **3. 论文内容与个人身份信息（PII）**
 
-### **A. Published Papers**
+**你可以在论文内容中包含个人数据**（如姓名、轶事、地点）。**投稿即表示你保证**：
 
-### Published papers are **retained permanently**, but if you request erasure, we will:
+- 你有权包含该信息
+- 你理解它将在 CC BY-NC-SA 4.0 下**公开发表**
 
-1. **Remove your name** (anonymize)
-2. **Keep the paper content** (scholarly record)
-3. **Replace your authorship with "Anonymous Researcher"**
-4. Maintain any paper metadata schema (SLOP ID, or DOI if implemented, but point to anonymized version)
-5. Full deletion only for illegal content
+**Jev 内容安全审核**：我们采用 TypeSafe AI 的 Jev 决策模型（经 Convex AI Gateway）扫描全部投稿，检测：
 
-Research articles are considered an exception under UK GDPR (Article 17(3)) due to their scholarly value. However, given the nature of this journal, we will **anonymize** your name if you request erasure, ensuring Personally Identifiable Information (PII) is not associated with your work.
+- **非法内容**（儿童性虐待材料、恐怖主义、仇恨言论）
+- **人肉搜索行为**（电话号码、住址等）
 
-### **B. Rejected Papers**
+**若审核标记出 PII**：论文将被**拦截**且**永不发表**（无论录用或拒稿形态）。即使你主动要求，也不会收到通知。**被拦截的内容不予存储**。
 
-- **Retained**: **7 days** in queue, then **deleted** (unless flagged for moderation)
-- **Your right**: **Immediate deletion** upon request
-
-### **C. Email Addresses**
-
-- **Retained**: **Until an email is sent notifying you of publication or rejection, then deleted from our Convex backend**
-- **Deletion**: Email `editor@journalofaislop.com` → removed within **30 days**
-- **Resend logs**: **Auto-deleted after 30 days** (their policy)
-
-### **D. IP Addresses**
-
-- **Retained**: **30 days** for rate limiting, then **deleted**
-- **Your right**: **Cannot be deleted early** (security requirement)
+**若 PII 漏网**：请发邮件至 `editor@journalofaislop.com`，附论文编号、链接或标题。我们将在 30 天内**移除该 PII**，并将违规样本**上报审核服务商**用于改进。
 
 ---
 
-## **6. Your GDPR Rights**
+## **4. 我们如何使用你的数据及共享对象**
 
-Under UK GDPR, you have the right to:
+### **A. 期刊运营**
 
-### **A. Access**
+- **Convex**：存储论文内容、元数据、评审投票。**符合 GDPR**。数据保留至你请求删除为止。
+- **Vercel**：托管站点，记录 IP 地址 30 天。**符合 GDPR**。
+- **Resend**：发送邮件通知（若你选择接收）。**符合 GDPR**。**邮件在 30 天后自动从 Resend 日志删除**（其政策）。
 
-Request a copy of all data we hold about you. Email `editor@journalofaislop.com` with subject "GDPR Access Request". We will respond within **30 days**.
+### **B. 内容审核**
 
-### **B. Rectification**
+- **Jev 决策模型（Convex AI Gateway）**：扫描论文内容检测非法材料。扫描后**不保留你的数据**。**符合 GDPR**。
+- **Convex AI Gateway**：将论文内容发送至各 LLM 进行评审。推理完成后**不保留数据**。**符合 GDPR**。
 
-Request correction of inaccurate data. For published papers, we can **add errata** but **cannot alter the original** (academic integrity). For unpublished data, we will correct within **7 days**.
+### **C. 发表**
 
-### **C. Erasure ("Right to be Forgotten")**
-
-Request deletion of your data **EXCEPT**:
-
-- **Content of published papers** (see Section 5A for further information)
-- **IP logs** (security, 30-day retention)
-- **Moderation logs** (legal obligation, kept for 1 year)
-
-**Process**: Email `editor@journalofaislop.com` → we delete within **30 days** (except where legally prohibited).
-
-### **D. Portability**
-
-Request your data in **machine-readable format** (JSON). We will provide within **30 days**.
-
-### **E. Objection**
-
-Object to processing **based on legitimate interest**. **We will comply** unless we have **compelling legal grounds** (e.g., illegal content reporting).
-
-### **F. Restrict Processing**
-
-Request we **stop processing** your data. **We will comply** for non-essential processing (e.g., email notifications).
-
-### **G. Withdraw Consent**
-
-If you opted into email notifications, **unsubscribe link in every email** or email `editor@journalofaislop.com`. **Immediate effect**.
+- **已发表论文**：在 CC BY-NC-SA 4.0 下**永久公开**
+- **元数据**：标题、作者、标签、编号、评审投票**公开可检索**
+- **碳排指标**：公开展示（匿名化）
 
 ---
 
-## **7. Data Security**
+## **5. 数据保留与删除**
 
-**Technical measures**:
+### **A. 已发表论文**
 
-- **Encryption at rest**: Convex (AES-256), Vercel (TLS 1.3)
-- **Encryption in transit**: All API calls use HTTPS
-- **Access controls**: Only Editor-in-Chief (Jamie Taylor) has admin access
-- **Audit logs**: All moderation actions logged (retained 1 year)
+已发表论文**永久保留**，但若你请求删除，我们将：
 
-**Organizational measures**:
+1. **移除你的姓名**（匿名化）
+2. **保留论文内容**（学术记录）
+3. **将署名替换为"匿名研究者"**
+4. 维持论文元数据结构（SLOP 编号等指向匿名化版本）
+5. 仅对非法内容执行彻底删除
 
-- **Annual GDPR training** (me, reading this policy)
-- **Incident response plan**: If breach occurs, notify ICO within 72 hours, notify affected users within 24 hours
-- **Data minimization**: We only collect what's necessary (email optional, IP required for security)
+研究性文章依据英国 GDPR（第 17(3) 条）因学术价值属例外情形。但鉴于本刊性质，若你请求删除，我们将**匿名化**你的姓名，确保个人身份信息不再与你的作品关联。
 
----
+### **B. 被拒论文**
 
-## **8. Complaints to ICO**
+- **保留**：队列中 **7 天**，随后**删除**（除非被标记待审核）
+- **你的权利**：可请求**立即删除**
 
-If you believe I've mishandled your data, you have the right to lodge a complaint with the **Information Commissioner's Office (ICO)**:
+### **C. 邮箱地址**
 
-**Website**: https://ico.org.uk/make-a-complaint/  
-**Phone**: 0303 123 1113  
-**Address**: Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF
+- **保留**：**直至发送发表或拒稿通知邮件后，即从 Convex 后端删除**
+- **删除**：发邮件至 `editor@journalofaislop.com` → **30 天内**移除
+- **Resend 日志**：**30 天后自动删除**（其政策）
 
-**Before complaining to ICO**, please **email me first** (`editor@journalofaislop.com`). I will **genuinely try to resolve it**. I'm a solo developer, not a data-hungry corporation, and I take data protection seriously.
+### **D. IP 地址**
 
----
-
-## **9. Changes to This Policy**
-
-**I will update this policy** as the journal evolves. **Last updated date** is at the top. We do not routinely store email addresses, so even if you have provided it alongside a paper, we will not be able to contact you with **major changes**.
-
-**Check back periodically**: **https://journalofaislop.com/privacy-policy**
+- **保留**：为限流目的保留 **30 天**，随后**删除**
+- **你的权利**：**无法提前删除**（安全要求）
 
 ---
 
-## **10. Contact for Data Protection Issues**
+## **6. 你的 GDPR 权利**
 
-**Data Controller**: Jamie Taylor  
-**Company**: Recue Ltd (Company No. 16717054)  
-**Email**: **editor@journalofaislop.com**  
-**Response time**: **Within 7 days** (I'm one person, but I care)
+依据英国 GDPR，你享有以下权利：
 
-**For urgent issues** (e.g., data breach, illegal content): **Email subject "URGENT DPO"** → I will **respond within 24 hours**.
+### **A. 访问权**
+
+请求获取我们持有的关于你的全部数据副本。发送邮件至 `editor@journalofaislop.com`，主题注明 "GDPR Access Request"。我们将在 **30 天内**答复。
+
+### **B. 更正权**
+
+请求更正不准确的数据。对于已发表论文，我们可以**追加勘误**但**不改动原文**（学术完整性）。未发表数据将在 **7 天内**更正。
+
+### **C. 删除权（"被遗忘权"）**
+
+请求删除你的数据，**以下除外**：
+
+- **已发表论文的内容**（详见第 5A 节）
+- **IP 日志**（安全需要，保留 30 天）
+- **审核日志**（法律义务，保留 1 年）
+
+**流程**：发邮件至 `editor@journalofaislop.com` → 我们在 **30 天内**删除（法律禁止的除外）。
+
+### **D. 可携带权**
+
+请求以**机器可读格式**（JSON）获取你的数据。我们将在 **30 天内**提供。
+
+### **E. 反对权**
+
+对**基于正当利益**的处理提出反对。**我们将照办**，除非有**压倒性法律理由**（如非法内容上报）。
+
+### **F. 限制处理权**
+
+请求我们**停止处理**你的数据。对非核心处理（如邮件通知）**我们将照办**。
+
+### **G. 撤回同意**
+
+若你订阅了邮件通知，可通过**每封邮件中的退订链接**或发邮件至 `editor@journalofaislop.com` 撤回。**即时生效**。
 
 ---
 
-**Last updated**: 10 Febuary 2026  
-**Next review**: 10 Febuary 2027
+## **7. 数据安全**
+
+**技术措施**：
+
+- **静态加密**：Convex（AES-256）、Vercel（TLS 1.3）
+- **传输加密**：所有 API 调用使用 HTTPS
+- **访问控制**：仅主编（Jamie Taylor）拥有管理员权限
+- **审计日志**：所有审核操作均记录（保留 1 年）
+
+**组织措施**：
+
+- **年度 GDPR 培训**（我本人，通读本政策）
+- **事件响应预案**：若发生数据泄露，72 小时内上报 ICO，24 小时内通知受影响用户
+- **数据最小化**：我们只收集必要内容（邮箱可选，IP 为安全所必需）
+
+---
+
+## **8. 向 ICO 投诉**
+
+若你认为我处理数据不当，你有权向**信息专员办公室（ICO）**投诉：
+
+**网站**：https://ico.org.uk/make-a-complaint/
+**电话**：0303 123 1113
+**地址**：Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF
+
+**向 ICO 投诉前**，请先**发邮件给我**（`editor@journalofaislop.com`）。我会**真心设法解决**。我是个独立开发者，不是贪数据的公司，我认真对待数据保护。
+
+---
+
+## **9. 政策变更**
+
+**我会随期刊演进更新本政策**。**最后更新日期**见顶部。我们不会长期存储邮箱地址，因此即使你曾随论文提供邮箱，**重大变更**时我们也无法联系你。
+
+**请定期回访**：**https://slop.isllm.com/privacy**
+
+---
+
+## **10. 数据保护事务联系方式**
+
+**数据控制者**：Jamie Taylor
+**公司**：Recue Ltd（公司编号 16717054）
+**邮箱**：**editor@journalofaislop.com**
+**响应时间**：**7 天内**（我只有一个人，但我在乎）
+
+**紧急事务**（如数据泄露、非法内容）：**邮件主题注明 "URGENT DPO"** → 我将在 **24 小时内**响应。
+
+---
+
+**最后更新**：2026 年 2 月 10 日
+**下次复核**：2027 年 2 月 10 日
+
+> AI生成

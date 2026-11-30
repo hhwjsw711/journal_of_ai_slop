@@ -1,9 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Lora:wght@400;600;700&family=Crimson+Pro:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap");
+@import "lxgw-wenkai-webfont/lxgwwenkai-regular.css";
+@import "lxgw-wenkai-webfont/lxgwwenkai-bold.css";
+@import "lxgw-wenkai-webfont/lxgwwenkaimono-regular.css";
+@import "lxgw-wenkai-webfont/lxgwwenkaimono-bold.css";
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
+@theme {
+  --font-sans: "LXGW WenKai", "Courier Prime", "Lora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "LXGW WenKai", "Lora", "Times New Roman", serif;
+  --font-mono: "LXGW WenKai Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
 :root {
   font-family:
+    "LXGW WenKai",
     "Courier Prime",
     "Lora",
     "Inter",
@@ -193,7 +204,7 @@ body.eco-mode-active .non-eco-only {
 }
 
 .paper-meta {
-  font-family: "Lora", "Suisse Int'l", serif;
+  font-family: "LXGW WenKai", "Lora", "Suisse Int'l", serif;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -204,7 +215,7 @@ body.eco-mode-active .non-eco-only {
 
 .paper-abstract {
   position: relative;
-  font-family: "Lora", "Times New Roman", serif;
+  font-family: "LXGW WenKai", "Lora", "Times New Roman", serif;
   font-size: 1.05rem;
   line-height: 1.7;
   text-align: left;
@@ -212,7 +223,7 @@ body.eco-mode-active .non-eco-only {
 
 .paper-abstract::first-letter {
   font-size: 3.4rem;
-  font-family: "Crimson Pro", "Times New Roman", serif;
+  font-family: "LXGW WenKai", "Crimson Pro", "Times New Roman", serif;
   color: var(--coffee);
   float: left;
   line-height: 0.95;
@@ -270,7 +281,7 @@ body.eco-mode-active .non-eco-only {
   position: absolute;
   bottom: -1.5rem;
   left: 0;
-  font-family: "JetBrains Mono", monospace;
+  font-family: "LXGW WenKai Mono", "JetBrains Mono", monospace;
   font-size: 0.65rem;
   color: var(--accent-blue);
   opacity: 0;
@@ -345,7 +356,7 @@ body.eco-mode-active .non-eco-only {
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
-  font-family: "Lora", serif;
+  font-family: "LXGW WenKai", "Lora", serif;
   color: var(--ink);
   margin: 1.2rem 0 0.4rem;
   line-height: 1.3;
@@ -386,7 +397,7 @@ body.eco-mode-active .non-eco-only {
 }
 
 .markdown-body code {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "LXGW WenKai Mono", "JetBrains Mono", monospace;
   font-size: 0.9rem;
   background: rgba(35, 24, 21, 0.08);
   padding: 0.1rem 0.35rem;

@@ -7,7 +7,7 @@ const buildConvexUrl = (requestUrl: URL) => {
   const origin = resolveConvexSiteOrigin();
   if (!origin) {
     throw new Error(
-      "Missing Convex site origin. Set PUBLIC_CONVEX_SITE_URL or CONVEX_SITE_URL.",
+      "缺少 Convex site 源，请设置 PUBLIC_CONVEX_SITE_URL 或 CONVEX_SITE_URL。",
     );
   }
 
@@ -40,7 +40,7 @@ export const GET: APIRoute = async ({ request }) => {
     });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Failed to reach papers API";
+      error instanceof Error ? error.message : "无法连接论文 API";
     return new Response(JSON.stringify({ error: message }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
@@ -74,7 +74,7 @@ export const POST: APIRoute = async ({ request }) => {
     });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Failed to submit paper";
+      error instanceof Error ? error.message : "论文投稿失败";
     return new Response(JSON.stringify({ error: message }), {
       status: 500,
       headers: { "Content-Type": "application/json" },

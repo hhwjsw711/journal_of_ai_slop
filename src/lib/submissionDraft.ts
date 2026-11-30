@@ -1,8 +1,8 @@
 export const AVAILABLE_TAGS = [
-  "Actually Academic",
-  "Pseudo academic",
-  "Nonsense",
-  "Pure Slop",
+  "真学术",
+  "伪学术",
+  "胡说八道",
+  "纯 Slop",
   "🤷‍♂️",
 ] as const;
 
